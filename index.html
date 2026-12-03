@@ -15,7 +15,6 @@
             --primary-purple: #8b5cf6;
             --primary-pink: #ec4899;
             --summary-teal: #0d9488;
-            --notes-amber: #d97706;
             --text-main: #2d3748;
             --text-muted: #4a5568;
             --card-bg: #ffffff;
@@ -173,51 +172,6 @@
             color: #0f766e;
         }
 
-        /* Distinct Amber Card Styling for 7giorgia.html */
-        .lesson-card.notes-card {
-            background: linear-gradient(135deg, #fffbeb, #fef3c7);
-            border-color: #fcd34d;
-        }
-
-        .lesson-card.notes-card:hover {
-            border-color: var(--notes-amber);
-            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.18);
-        }
-
-        .lesson-card.notes-card h2 {
-            color: var(--notes-amber);
-        }
-
-        .lesson-card.notes-card h2 span {
-            background: #fde68a;
-            color: #92400e;
-        }
-
-
-        /* Greyed-out / Upcoming Lesson Card Styling (Double-Tap Enabled) */
-        .lesson-card.upcoming-card {
-            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
-            border-color: #cbd5e1;
-            opacity: 0.65;
-            cursor: pointer;
-            filter: grayscale(85%);
-            touch-action: manipulation;
-            user-select: none;
-        }
-
-        .lesson-card.upcoming-card h2 {
-            color: #64748b;
-        }
-
-        .lesson-card.upcoming-card h2 span {
-            background: #e2e8f0;
-            color: #475569;
-        }
-
-        .lesson-card.upcoming-card p {
-            color: #64748b;
-        }
-
         footer {
             text-align: center;
             padding: 14px;
@@ -283,29 +237,19 @@
             <p>Adjectives vs. adverbs (well vs. good), advanced quantifiers (much, all, a lot of), and narrative past tenses (had become).</p>
         </a>
 
-        <a href="4giorgia.html" class="lesson-card">
+        <a href="4giorgia.html" class="lesson-card summary-card">
             <h2>Lesson 4: Summary <span>Review 1–3</span></h2>
             <p>Interactive consolidation exercises covering all topics from Lessons 1 to 3: reported speech, 'get', habits, verb patterns, quantifiers, adverbs, and narrative tenses.</p>
         </a>
 
         <a href="5giorgia.html" class="lesson-card">
-            <h2>Lesson 5 <span>17/11/2026</span></h2>
+            <h2>Lesson 5 <span>10/11/2026</span></h2>
             <p>-ed vs. -ing adjectives (fascinated/fascinating), bring vs. take, quantifiers (too, so much, a lot), vocabulary notes, and Renaissance art reading on Masaccio.</p>
         </a>
 
-        <a href="6giorgia.html" class="lesson-card">
-            <h2>Lesson 6: Master Recap <span>24/11/2026</span></h2>
-            <p>Extensive course recap (Lessons 1–5) covering vocabulary, adverbs, direction verbs, quantifiers, narrative tenses, and a House M.D. video comprehension lab.</p>
-        </a>
-
-        <a href="7giorgia.html" class="lesson-card notes-card">
-            <h2>Lesson 7: Study Notes <span>01/12/2026</span></h2>
-            <p>B1–B2 study notes and practice exercises covering gerunds, time expressions, pronouns, phrasal verbs, word formation (-ful), <em>Into Focus</em>, and exam tips.</p>
-        </a>
-
-        <a href="8giorgia.html" id="lesson8Card" class="lesson-card upcoming-card">
-            <h2>Lesson 8: Human Nature <span>08/12/2026</span></h2>
-            <p>Personality adjectives &amp; compound adjectives, Past Perfect Simple vs. Continuous, and relationship vocabulary (Coming Soon).</p>
+        <a href="9giorgia.html" class="lesson-card">
+            <h2>Lesson 9 <span>04/12/2026</span></h2>
+            <p>Grammar Into Focus (pp. 162–166): Present & past habits (used to, would, always), verb patterns & meaning changes (stop, remember, try), and Past Perfect Simple vs. Continuous.</p>
         </a>
     </div>
 </div>
@@ -357,25 +301,6 @@
         deferredPrompt = null;
         console.log('PWA installed successfully');
     });
-
-    const lesson8Card = document.getElementById('lesson8Card');
-    if (lesson8Card) {
-        let lastTapTime = 0;
-
-        lesson8Card.addEventListener('click', (e) => {
-            e.preventDefault();
-            const now = Date.now();
-            if (now - lastTapTime > 0 && now - lastTapTime <= 400) {
-                window.location.href = lesson8Card.getAttribute('href');
-            }
-            lastTapTime = now;
-        });
-
-        lesson8Card.addEventListener('dblclick', (e) => {
-            e.preventDefault();
-            window.location.href = lesson8Card.getAttribute('href');
-        });
-    }
 </script>
 
 </body>
