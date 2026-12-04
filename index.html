@@ -15,6 +15,7 @@
             --primary-purple: #8b5cf6;
             --primary-pink: #ec4899;
             --summary-teal: #0d9488;
+            --recupero-amber: #d97706;
             --text-main: #2d3748;
             --text-muted: #4a5568;
             --card-bg: #ffffff;
@@ -32,11 +33,10 @@
             background: linear-gradient(135deg, var(--bg-pastel-lavender) 0%, var(--bg-pastel-pink) 50%, var(--bg-pastel-blue) 100%);
             color: var(--text-main);
             min-height: 100vh;
-            padding: 20px;
+            padding: 20px 20px 76px;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
         }
 
         .container {
@@ -51,8 +51,24 @@
             padding: 36px 28px;
         }
 
+        .top-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .top-header-logo {
+            height: 48px;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
         .avatar-container {
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .avatar-container img {
@@ -98,11 +114,24 @@
             box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
         }
 
+        .section-heading {
+            text-align: left;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--recupero-amber);
+            margin: 10px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 2px solid #fef3c7;
+            padding-bottom: 8px;
+        }
+
         .lesson-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
             gap: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
 
         .lesson-card {
@@ -128,7 +157,7 @@
         }
 
         .lesson-card h2 {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: var(--primary-pink);
             display: flex;
             justify-content: space-between;
@@ -137,7 +166,7 @@
         }
 
         .lesson-card h2 span {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             background: #fce7f3;
             color: #be185d;
             padding: 3px 9px;
@@ -172,31 +201,100 @@
             color: #0f766e;
         }
 
-        footer {
-            text-align: center;
-            padding: 14px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            background: rgba(255, 255, 255, 0.9);
-            width: 100%;
-            max-width: 780px;
-            border-radius: 14px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-            margin-top: 16px;
+        /* Special Recupero Exam Prep Card Styling */
+        .lesson-card.recupero-card {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-color: #fcd34d;
         }
 
-        footer a {
+        .lesson-card.recupero-card:hover {
+            border-color: var(--recupero-amber);
+            box-shadow: 0 8px 20px rgba(217, 119, 6, 0.2);
+        }
+
+        .lesson-card.recupero-card h2 {
+            color: #b45309;
+        }
+
+        .lesson-card.recupero-card h2 span {
+            background: #fde68a;
+            color: #92400e;
+        }
+
+        /* Small Always-Visible Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-top: 1px solid #e9d5ff;
+            box-shadow: 0 -4px 14px rgba(139, 92, 246, 0.08);
+            padding: 8px 16px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 780px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-left img {
+            height: 22px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             color: var(--primary-purple);
             text-decoration: none;
-            margin: 0 6px;
             font-weight: 600;
         }
 
-        footer a:hover {
+        .footer-links a:visited {
+            color: var(--primary-purple);
+        }
+
+        .footer-links a:hover {
             text-decoration: underline;
         }
 
+        .footer-links svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
         @media (max-width: 600px) {
+            body {
+                padding-bottom: 92px;
+            }
             .container {
                 padding: 24px 18px;
             }
@@ -209,6 +307,10 @@
 <body>
 
 <div class="container">
+    <div class="top-header-bar">
+        <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW English Logo" class="top-header-logo">
+    </div>
+
     <div class="avatar-container">
         <img src="giorgia.png" alt="Giorgia Icon">
     </div>
@@ -221,6 +323,30 @@
     <!-- PWA Install Button -->
     <button id="installAppBtn" class="install-btn">📲 Install App</button>
 
+    <div class="section-heading">🎯 Special Recupero Exam Prep (4-Day Countdown)</div>
+    <div class="lesson-grid">
+        <a href="sat_revision.html" class="lesson-card recupero-card">
+            <h2>Saturday 5 December <span>Day 1 of 4</span></h2>
+            <p>Core grammar rules &amp; foundations (80 questions): past &amp; present habits, change-of-meaning verbs, and spotting key exam traps.</p>
+        </a>
+
+        <a href="sun_revision.html" class="lesson-card recupero-card">
+            <h2>Sunday 6 December <span>Day 2 of 4</span></h2>
+            <p>Nuances, perception verbs &amp; patterns (80 questions): complete vs. in-progress actions (see, watch, hear, feel), negative habit forms, and verb patterns.</p>
+        </a>
+
+        <a href="mon_revision.html" class="lesson-card recupero-card">
+            <h2>Monday 7 December <span>Day 3 of 4</span></h2>
+            <p>Exam transformations &amp; high-frequency traps (80 questions): sentence rewrites, subtle meaning shifts (like + -ing vs. to), and error correction.</p>
+        </a>
+
+        <a href="tue_revision.html" class="lesson-card recupero-card">
+            <h2>Tuesday 8 December <span>Day 4 of 4</span></h2>
+            <p>Final exam dress rehearsal (80 questions): mixed practice across all rules from pages 162–166, including Past Perfect Simple vs. Continuous.</p>
+        </a>
+    </div>
+
+    <div class="section-heading" style="color: var(--primary-purple); border-bottom-color: #f3e8ff;">📚 Lesson Notes &amp; Exercises</div>
     <div class="lesson-grid">
         <a href="1giorgia.html" class="lesson-card">
             <h2>Lesson 1 <span>30/10/2026</span></h2>
@@ -229,7 +355,7 @@
 
         <a href="2giorgia.html" class="lesson-card">
             <h2>Lesson 2 <span>03/11/2026</span></h2>
-            <p>Into Focus B1+ practice covering present & past habits, complex verb patterns, semantic changes in verbs, and interactive fable composition.</p>
+            <p>Into Focus B1+ practice covering present &amp; past habits, complex verb patterns, semantic changes in verbs, and interactive fable composition.</p>
         </a>
 
         <a href="3giorgia.html" class="lesson-card">
@@ -247,20 +373,57 @@
             <p>-ed vs. -ing adjectives (fascinated/fascinating), bring vs. take, quantifiers (too, so much, a lot), vocabulary notes, and Renaissance art reading on Masaccio.</p>
         </a>
 
+        <a href="7giorgia.html" class="lesson-card">
+            <h2>Study Notes &amp; Practice <span>B1+/B2</span></h2>
+            <p>Quick rules and practice exercises on -ing activities, during/for/while, something/anything, don't/won't, hasn't/doesn't, phrasal verbs, and word formation.</p>
+        </a>
+
+        <a href="8giorgia.html" class="lesson-card">
+            <h2>Lesson 8: Human Nature <span>08/12/2026</span></h2>
+            <p>Unit 2 personality adjectives, compound adjectives, relationship phrases, neuroscience reading, and interactive Past Perfect Simple &amp; Continuous exercises.</p>
+        </a>
+
         <a href="9giorgia.html" class="lesson-card">
-            <h2>Lesson 6 <span>04/12/2026</span></h2>
-            <p>Grammar Into Focus (pp. 162–166): Present & past habits (used to, would, always), verb patterns & meaning changes (stop, remember, try), and Past Perfect Simple vs. Continuous.</p>
+            <h2>Lesson 9: Grammar Focus <span>04/12/2026</span></h2>
+            <p>Extended grammar notes, key word transformations, meaning-change verbs, vocabulary glossary, and Past Perfect Simple vs. Continuous practice (pp. 162–166).</p>
+        </a>
+
+        <a href="extra.html" class="lesson-card">
+            <h2>Lesson 2: Fable &amp; Practice <span>B1+</span></h2>
+            <p>"The Clockmaker's Secret" fable, grammar notes on present/past habits and verb patterns, reading check, fill-in-the-blank practice, and speaking prompts.</p>
         </a>
     </div>
 </div>
 
 <footer>
-    <p>© 2026 James Wynne</p>
-    <p style="margin-top: 4px;">
-        <a href="https://jwynne.wixsite.com/english" target="_blank">website</a> | 
-        <a href="mailto:james_wynne@hotmail.com">email</a> | 
-        <a href="https://wa.me/393515316973" target="_blank">whatsapp</a>
-    </p>
+    <div class="footer-inner">
+        <div class="footer-left">
+            <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW Logo">
+            <span>© 2026 James Wynne</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://jiwynne72-tech.github.io/james/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                web
+            </a>
+            <a href="mailto:jwenglish@outlook.it">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                email
+            </a>
+            <a href="https://wa.me/00393515316723" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.43-.14-.98-.32-1.68-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>
+                whatsapp
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                fb
+            </a>
+            <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                linkedin
+            </a>
+        </div>
+    </div>
 </footer>
 
 <script>

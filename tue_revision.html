@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuesday Revision | Giorgia's Exam Prep (Day 4 of 4)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pastel-pink: #fff0f5;
+            --bg-pastel-lavender: #f3e8ff;
+            --bg-pastel-blue: #ebf8ff;
+            --primary-purple: #8b5cf6;
+            --primary-pink: #ec4899;
+            --accent-teal: #0d9488;
+            --text-main: #2d3748;
+            --text-muted: #4a5568;
+            --card-bg: #ffffff;
+            --trick-bg: #fefce8;
+            --trick-border: #fde047;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--bg-pastel-lavender) 0%, var(--bg-pastel-blue) 50%, var(--bg-pastel-pink) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%; max-width: 860px; background: var(--card-bg);
+            border-radius: 22px; box-shadow: 0 15px 35px rgba(139, 92, 246, 0.12);
+            padding: 32px 28px; margin-bottom: 20px;
+        }
+
+        .top-header {
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 2px solid #f3e8ff; padding-bottom: 18px;
+            margin-bottom: 22px; flex-wrap: wrap; gap: 14px;
+        }
+
+        .brand-box { display: flex; align-items: center; gap: 14px; }
+        .brand-box img { height: 52px; width: auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .brand-box h1 { font-size: 1.45rem; color: var(--primary-purple); font-weight: 700; }
+        .brand-box p { font-size: 0.88rem; color: var(--text-muted); }
+
+        .score-pill {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: #fff; padding: 10px 18px; border-radius: 30px;
+            font-weight: 700; font-size: 0.95rem;
+            box-shadow: 0 4px 14px rgba(236, 72, 153, 0.25);
+        }
+
+        .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tab-btn {
+            flex: 1; min-width: 170px; padding: 12px 14px;
+            border: 2px solid #fbcfe8; background: #faf5ff; color: var(--text-main);
+            border-radius: 14px; font-family: inherit; font-weight: 600; font-size: 0.88rem;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: #ffffff; border-color: transparent;
+            box-shadow: 0 6px 16px rgba(139, 92, 246, 0.25);
+        }
+
+        .section-panel { display: none; }
+        .section-panel.active { display: block; }
+
+        .rule-box {
+            background: #f0fdfa; border-left: 4px solid var(--accent-teal);
+            padding: 14px 18px; border-radius: 12px; margin-bottom: 20px;
+            font-size: 0.9rem; line-height: 1.5;
+        }
+        .rule-box strong { color: #0f766e; }
+
+        .question-card {
+            background: #fcfaff; border: 1.5px solid #e9d5ff;
+            border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+        }
+        .question-card.correct { border-color: #22c55e; background: #f0fdf4; }
+        .question-card.incorrect { border-color: #ef4444; background: #fef2f2; }
+
+        .q-text { font-size: 0.96rem; line-height: 1.6; }
+        .q-num {
+            display: inline-block; background: #ede9fe; color: var(--primary-purple);
+            font-weight: 700; font-size: 0.78rem; padding: 2px 8px;
+            border-radius: 8px; margin-right: 6px;
+        }
+
+        select {
+            padding: 7px 12px; border-radius: 10px; border: 1.5px solid #c4b5fd;
+            background: #fff; font-family: inherit; font-size: 0.9rem;
+            font-weight: 600; color: var(--primary-purple); cursor: pointer; margin: 0 4px;
+        }
+
+        .mistake-sentence {
+            background: #fff1f2; border: 1px dashed #fda4af;
+            padding: 8px 12px; border-radius: 8px; margin: 8px 0;
+            font-weight: 500; color: #881337;
+        }
+
+        .mistake-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .mistake-controls input {
+            flex: 1; min-width: 220px; padding: 9px 12px;
+            border: 1.5px solid #cbd5e1; border-radius: 10px;
+            font-family: inherit; font-size: 0.9rem;
+        }
+
+        .btn-check {
+            background: var(--primary-purple); color: #fff; border: none;
+            padding: 8px 16px; border-radius: 10px; font-family: inherit;
+            font-weight: 600; font-size: 0.85rem; cursor: pointer;
+        }
+
+        .feedback-msg { margin-top: 8px; font-size: 0.86rem; font-weight: 600; display: none; }
+        .trick-box {
+            margin-top: 10px; background: var(--trick-bg); border: 1px solid var(--trick-border);
+            border-radius: 10px; padding: 10px 14px; font-size: 0.86rem;
+            color: #713f12; line-height: 1.45; display: none;
+        }
+
+        .action-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 22px; padding-top: 16px; border-top: 1px solid #f3e8ff;
+        }
+        .btn-secondary {
+            background: #f1f5f9; color: var(--text-main); border: 1px solid #cbd5e1;
+            padding: 10px 18px; border-radius: 12px; font-family: inherit;
+            font-weight: 600; font-size: 0.88rem; cursor: pointer;
+        }
+
+        footer {
+            width: 100%; max-width: 860px; background: rgba(255, 255, 255, 0.92);
+            border-radius: 14px; padding: 10px 18px; display: flex;
+            align-items: center; justify-content: space-between; flex-wrap: wrap;
+            gap: 10px; font-size: 0.8rem; color: var(--text-muted);
+        }
+        .footer-left { display: flex; align-items: center; gap: 8px; }
+        .footer-left img { height: 24px; border-radius: 5px; }
+        .footer-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .footer-links a {
+            display: inline-flex; align-items: center; gap: 4px;
+            color: var(--primary-purple); text-decoration: none; font-weight: 600;
+        }
+        .footer-links a:visited { color: var(--primary-purple); }
+        .footer-links svg { width: 14px; height: 14px; fill: currentColor; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-header">
+        <div class="brand-box">
+            <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW English Logo">
+            <div>
+                <h1>Tuesday Revision: Day 4 of 4</h1>
+                <p>Final Exam Dress Rehearsal • Good Luck, Giorgia!</p>
+            </div>
+        </div>
+        <div class="score-pill" id="globalScore">Score: 0 / 80</div>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(0)">1. Past Habits (20)</button>
+        <button class="tab-btn" onclick="switchTab(1)">2. Present Habits (20)</button>
+        <button class="tab-btn" onclick="switchTab(2)">3. Change Meaning (20)</button>
+        <button class="tab-btn" onclick="switchTab(3)">4. Correct Mistakes (20)</button>
+    </div>
+
+    <div id="panel-0" class="section-panel active">
+        <div class="rule-box">
+            <strong>Final Check — Past Habits:</strong> Repeated actions = <em>used to / would / Past Simple</em>. Past states = <em>used to / Past Simple</em> only. Questions = <em>Did... use to</em>. Complaints = <em>was/were always + -ing</em>.
+        </div>
+        <div id="list-0"></div>
+    </div>
+
+    <div id="panel-1" class="section-panel">
+        <div class="rule-box">
+            <strong>Final Check — Present Habits:</strong> Neutral routines/states = <em>Present Simple</em>. Typical behaviour = <em>will + inf</em> (no states, no questions). Complaints = <em>am/is/are always + -ing</em>.
+        </div>
+        <div id="list-1"></div>
+    </div>
+
+    <div id="panel-2" class="section-panel">
+        <div class="rule-box">
+            <strong>Final Check — Change Meaning &amp; Patterns:</strong> <em>stop, remember, forget, try, like, see/watch/hear/feel</em> + full review of all verb patterns from pages 163–164.
+        </div>
+        <div id="list-2"></div>
+    </div>
+
+    <div id="panel-3" class="section-panel">
+        <div class="rule-box">
+            <strong>Final Exam Gauntlet — Spot &amp; Fix the Trick:</strong> 20 fresh exam sentences mixing every rule from pages 162–166. Fix the error and click <strong>Check</strong> to verify the trick!
+        </div>
+        <div id="list-3"></div>
+    </div>
+
+    <div class="action-bar">
+        <button class="btn-secondary" onclick="resetAll()">Reset All Answers</button>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">Final day complete — you are ready to ace your exam!</span>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-left">
+        <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="Logo">
+        <span>© 2026 James Wynne</span>
+    </div>
+    <div class="footer-links">
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            web
+        </a>
+        <a href="mailto:jwenglish@outlook.it">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            email
+        </a>
+        <a href="https://wa.me/393515316723" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.43-.14-.98-.32-1.68-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>
+            whatsapp
+        </a>
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+            fb
+        </a>
+        <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            linkedin
+        </a>
+    </div>
+</footer>
+
+<script>
+const data = {
+    part0: [
+        { pre: "Before I got glasses, I", opts: ["couldn't see", "wouldn't see"], ans: "couldn't see", post: "the whiteboard from the back of the class." },
+        { pre: "Every Saturday morning, my dad", opts: ["would take", "was taking"], ans: "would take", post: "me to the bakery for fresh croissants." },
+        { pre: "I hated group projects with Sam because he", opts: ["was always taking", "would always take"], ans: "was always taking", post: "credit for everyone else's work!" },
+        { pre: "We", opts: ["used to live", "would live"], ans: "used to live", post: "in a tiny apartment near the station." },
+        { pre: "", opts: ["Did you use to play", "Would you play"], ans: "Did you use to play", post: "any musical instruments when you were younger?" },
+        { pre: "Three days ago, I", opts: ["lost", "used to lose"], ans: "lost", post: "my favourite silver bracelet." },
+        { pre: "When we visited our uncle's farm, we", opts: ["would feed", "used to feeding"], ans: "would feed", post: "the chickens every morning." },
+        { pre: "She", opts: ["used to have", "would have"], ans: "used to have", post: "very long hair before she cut it short." },
+        { pre: "My little brother", opts: ["was always hiding", "would always hide"], ans: "was always hiding", post: "my shoes as a prank! It drove me mad." },
+        { pre: "In primary school, we", opts: ["didn't use to get", "wouldn't get"], ans: "didn't use to get", post: "homework over the weekend." },
+        { pre: "On hot summer nights, people in the village", opts: ["would sit", "were sitting"], ans: "would sit", post: "outside chatting until midnight." },
+        { pre: "He", opts: ["used to be", "would be"], ans: "used to be", post: "captain of the school basketball team." },
+        { pre: "Last weekend, my parents", opts: ["visited", "used to visit"], ans: "visited", post: "Florence for their anniversary." },
+        { pre: "Whenever a song came on the radio, Grandma", opts: ["would hum", "used to humming"], ans: "would hum", post: "along happily." },
+        { pre: "What games", opts: ["did you use to play", "would you play"], ans: "did you use to play", post: "during break time?" },
+        { pre: "That old printer", opts: ["was always jamming", "would always jam"], ans: "was always jamming", post: "right when I needed to print an essay!" },
+        { pre: "They", opts: ["used to own", "would own"], ans: "used to own", post: "a small bookshop in the old town." },
+        { pre: "After school, we", opts: ["would often stop", "were often stopping"], ans: "would often stop", post: "at the park to chat." },
+        { pre: "I", opts: ["didn't use to understand", "wouldn't understand"], ans: "didn't use to understand", post: "grammar rules, but now they make sense." },
+        { pre: "During our childhood holidays, we", opts: ["would collect", "used to collecting"], ans: "would collect", post: "shells on the beach." }
+    ],
+    part1: [
+        { pre: "My sister", opts: ["is always borrowing", "will always borrow"], ans: "is always borrowing", post: "my headphones and forgetting to give them back!" },
+        { pre: "When Leo finishes dinner, he", opts: ["will usually go", "is usually going"], ans: "will usually go", post: "straight to his room to practise guitar." },
+        { pre: "She", opts: ["has", "will have"], ans: "has", post: "a great sense of humour." },
+        { pre: "Our bus", opts: ["arrives", "will arrive"], ans: "arrives", post: "at 7:45 AM sharp every morning." },
+        { pre: "Why", opts: ["are you always interrupting", "will you always interrupt"], ans: "are you always interrupting", post: "when someone else is telling a story?" },
+        { pre: "Whenever it's sunny on Sundays, people", opts: ["will walk", "are walking"], ans: "will walk", post: "along the river." },
+        { pre: "I", opts: ["prefer", "will prefer"], ans: "prefer", post: "studying in the morning rather than late at night." },
+        { pre: "Don't tell Marco any secrets; he", opts: ["is always blabbing", "will always blab"], ans: "is always blabbing", post: "everything to everyone!" },
+        { pre: "", opts: ["Does your brother play", "Will your brother play"], ans: "Does your brother play", post: "video games every evening?" },
+        { pre: "If Elena gets stuck on a maths problem, she", opts: ["will keep", "is keeping"], ans: "will keep", post: "trying until she solves it." },
+        { pre: "You", opts: ["are always leaving", "will always leave"], ans: "are always leaving", post: "your dirty cups on my desk!" },
+        { pre: "The Earth", opts: ["revolves", "will revolve"], ans: "revolves", post: "around the Sun." },
+        { pre: "In the evenings, my dad", opts: ["will often fall", "is often falling"], ans: "will often fall", post: "asleep with his book still open." },
+        { pre: "She", opts: ["speaks", "will speak"], ans: "speaks", post: "English with a lovely accent." },
+        { pre: "My phone", opts: ["is always freezing", "will always freeze"], ans: "is always freezing", post: "when I open too many apps!" },
+        { pre: "When I feel stressed, I", opts: ["usually listen", "am usually listening"], ans: "usually listen", post: "to calm instrumental music." },
+        { pre: "Whenever there's free pizza, Alex", opts: ["will be", "is being"], ans: "will be", post: "the first person in line." },
+        { pre: "They", opts: ["live", "will live"], ans: "live", post: "just across the street from the school." },
+        { pre: "He", opts: ["is always complaining", "will always complain"], ans: "is always complaining", post: "that he has too much work, even when he's free!" },
+        { pre: "After gym class, we", opts: ["always drink", "will always drink"], ans: "always drink", post: "plenty of water." }
+    ],
+    part2: [
+        { pre: "I stopped", opts: ["eating", "to eat"], ans: "eating", post: "fast food last year and I feel much better now." },
+        { pre: "Halfway up the mountain, we stopped", opts: ["to admire", "admiring"], ans: "to admire", post: "the incredible view." },
+        { pre: "Please remember", opts: ["to set", "setting"], ans: "to set", post: "your alarm for 6:30 AM tomorrow." },
+        { pre: "I remember", opts: ["meeting", "to meet"], ans: "meeting", post: "your cousin at Laura's birthday party last summer." },
+        { pre: "The door was locked, so I tried", opts: ["pushing", "to push"], ans: "pushing", post: "it harder, and it finally opened." },
+        { pre: "I tried", opts: ["to explain", "explaining"], ans: "to explain", post: "the situation to him, but he refused to listen." },
+        { pre: "Don't forget", opts: ["to pack", "packing"], ans: "to pack", post: "your passport before we leave for the airport!" },
+        { pre: "I'll never forget", opts: ["winning", "to win"], ans: "winning", post: "our first school championship." },
+        { pre: "We watched the chef", opts: ["prepare", "preparing"], ans: "prepare", post: "the entire three-course meal right in front of us. (Whole action)" },
+        { pre: "When I walked into the kitchen, I saw my mum", opts: ["preparing", "prepare"], ans: "preparing", post: "dinner. (Action in progress)" },
+        { pre: "She can't stand", opts: ["listening", "to listen"], ans: "listening", post: "to loud traffic outside her window." },
+        { pre: "We managed", opts: ["to catch", "catching"], ans: "to catch", post: "the last train home by thirty seconds." },
+        { pre: "The coach forced the players", opts: ["to train", "training"], ans: "to train", post: "in the pouring rain." },
+        { pre: "Her parents never let her", opts: ["drive", "to drive"], ans: "drive", post: "their car." },
+        { pre: "Do you fancy", opts: ["going", "to go"], ans: "going", post: "for a walk after dinner?" },
+        { pre: "He promised", opts: ["to call", "calling"], ans: "to call", post: "me as soon as he landed." },
+        { pre: "I avoid", opts: ["driving", "to drive"], ans: "driving", post: "in the city centre during rush hour." },
+        { pre: "The sad news made her", opts: ["cry", "to cry"], ans: "cry", post: "." },
+        { pre: "They encouraged me", opts: ["to apply", "applying"], ans: "to apply", post: "for the scholarship." },
+        { pre: "We expect", opts: ["to hear", "hearing"], ans: "to hear", post: "the exam results next week." }
+    ],
+    part3: [
+        { bad: "When I was at primary school, I would live near the sea.", ans: ["When I was at primary school, I used to live near the sea.", "When I was at primary school, I lived near the sea.", "used to live", "lived"], display: "When I was at primary school, I used to live (or lived) near the sea.", trick: "Stative verb trap! 'Live' is a state verb, so we cannot use 'would' for past habits." },
+        { bad: "Would your grandfather take you to school every day?", ans: ["Did your grandfather use to take you to school every day?", "Did your grandfather take you to school every day?", "did your grandfather use to take", "did your grandfather take"], display: "Did your grandfather use to take you to school every day?", trick: "Question trap! Never use 'would' in questions about past habits. Use 'Did... use to?'." },
+        { bad: "Yesterday I used to buy a new jacket in town.", ans: ["Yesterday I bought a new jacket in town.", "bought"], display: "Yesterday I bought a new jacket in town.", trick: "Single past action! 'Yesterday' is one specific event, not a repeated habit. Use Past Simple ('bought')." },
+        { bad: "It's so annoying! He will always leave his wet umbrella on the sofa.", ans: ["It's so annoying! He is always leaving his wet umbrella on the sofa.", "It's so annoying! He's always leaving his wet umbrella on the sofa.", "is always leaving", "'s always leaving"], display: "It's so annoying! He is always leaving his wet umbrella on the sofa.", trick: "Complaint trap! Use Present Continuous + 'always' to complain about irritating behaviour." },
+        { bad: "My sister will have green eyes and curly brown hair.", ans: ["My sister has green eyes and curly brown hair.", "has"], display: "My sister has green eyes and curly brown hair.", trick: "Stative verb trap! 'Have' (appearance/possession) is a state verb and cannot take 'will'." },
+        { bad: "Will you usually have breakfast before 8 AM?", ans: ["Do you usually have breakfast before 8 AM?", "do you usually have"], display: "Do you usually have breakfast before 8 AM?", trick: "Question trap! Do not use 'will' in questions to ask about present habits. Use Present Simple." },
+        { bad: "He stopped to smoke two years ago and hasn't touched a cigarette since.", ans: ["He stopped smoking two years ago and hasn't touched a cigarette since.", "stopped smoking"], display: "He stopped smoking two years ago and hasn't touched a cigarette since.", trick: "Change in meaning! Quitting a habit takes 'stop + -ing'." },
+        { bad: "We walked for two hours and then stopped taking some photos.", ans: ["We walked for two hours and then stopped to take some photos.", "stopped to take"], display: "We walked for two hours and then stopped to take some photos.", trick: "Change in meaning! Pausing a walk IN ORDER TO take photos requires 'stop + to + infinitive'." },
+        { bad: "Please remember turning off the lights before you go to bed.", ans: ["Please remember to turn off the lights before you go to bed.", "remember to turn off"], display: "Please remember to turn off the lights before you go to bed.", trick: "Future task! 'Remember + to + infinitive' is for something you need to do, not a memory." },
+        { bad: "I'll never forget to see the Northern Lights in Iceland.", ans: ["I'll never forget seeing the Northern Lights in Iceland.", "forget seeing"], display: "I'll never forget seeing the Northern Lights in Iceland.", trick: "Past memory! 'Forget + -ing' refers to a memory of a past event." },
+        { bad: "I couldn't sleep, so I tried to drink warm milk to see if it helped.", ans: ["I couldn't sleep, so I tried drinking warm milk to see if it helped.", "tried drinking"], display: "I couldn't sleep, so I tried drinking warm milk to see if it helped.", trick: "Experiment! 'Try + -ing' means testing an idea to see if it works." },
+        { bad: "I saw him to cross the street from one side to the other.", ans: ["I saw him cross the street from one side to the other.", "saw him cross"], display: "I saw him cross the street from one side to the other.", trick: "Perception verb + whole action (p. 164)! 'See/watch/hear/feel' + object takes the bare infinitive (without 'to') for a complete action." },
+        { bad: "She can't afford going on holiday this summer.", ans: ["She can't afford to go on holiday this summer.", "can't afford to go", "afford to go"], display: "She can't afford to go on holiday this summer.", trick: "Verb pattern (p. 163)! 'Can't afford' is always followed by 'to + infinitive'." },
+        { bad: "Do you fancy to watch a movie tonight?", ans: ["Do you fancy watching a movie tonight?", "fancy watching"], display: "Do you fancy watching a movie tonight?", trick: "Verb pattern (p. 163)! 'Fancy' is always followed by the -ing form." },
+        { bad: "The security guard made us to open our bags.", ans: ["The security guard made us open our bags.", "made us open"], display: "The security guard made us open our bags.", trick: "Bare infinitive rule! 'Make' + object takes the base form without 'to'." },
+        { bad: "Students are not allowed using calculators during this test.", ans: ["Students are not allowed to use calculators during this test.", "allowed to use"], display: "Students are not allowed to use calculators during this test.", trick: "Passive verb pattern! 'Be allowed' takes 'to + infinitive'." },
+        { bad: "By the time we got to the station, the train already left.", ans: ["By the time we got to the station, the train had already left.", "had already left"], display: "By the time we got to the station, the train had already left.", trick: "Past Perfect Simple (p. 166)! An event finished before another past event ('got') needs 'had + past participle'." },
+        { bad: "Her eyes were red because she had cried for an hour.", ans: ["Her eyes were red because she had been crying for an hour.", "had been crying"], display: "Her eyes were red because she had been crying for an hour.", trick: "Duration & visible evidence (p. 166)! Stressing how long an activity had been happening takes Past Perfect Continuous." },
+        { bad: "I had never been seeing such a magnificent cathedral before I visited London.", ans: ["I had never seen such a magnificent cathedral before I visited London.", "had never seen"], display: "I had never seen such a magnificent cathedral before I visited London.", trick: "Stative verb / life experience (p. 166)! 'See' (experience) takes Past Perfect Simple, not Continuous." },
+        { bad: "He suggested to meet outside the library at four.", ans: ["He suggested meeting outside the library at four.", "suggested meeting"], display: "He suggested meeting outside the library at four.", trick: "Verb pattern! 'Suggest' is followed by the -ing form, never 'to + infinitive'." }
+    ]
+};
+
+const userScores = { p0: new Set(), p1: new Set(), p2: new Set(), p3: new Set() };
+
+function updateScore() {
+    const total = userScores.p0.size + userScores.p1.size + userScores.p2.size + userScores.p3.size;
+    document.getElementById('globalScore').textContent = `Score: ${total} / 80`;
+}
+
+function switchTab(idx) {
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+    document.querySelectorAll('.section-panel').forEach((panel, i) => panel.classList.toggle('active', i === idx));
+}
+
+function buildDropdownSection(partKey, listId) {
+    const container = document.getElementById(listId);
+    container.innerHTML = '';
+    data[partKey].forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `${partKey}-card-${idx}`;
+        const optionsHtml = `<option value="">-- choose --</option>` + item.opts.map(o => `<option value="${o}">${o}</option>`).join('');
+        card.innerHTML = `
+            <div class="q-text">
+                <span class="q-num">${idx + 1}</span>
+                ${item.pre}
+                <select id="${partKey}-sel-${idx}" onchange="checkSelect('${partKey}', ${idx})">${optionsHtml}</select>
+                ${item.post}
+            </div>
+            <div class="feedback-msg" id="${partKey}-fb-${idx}"></div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function checkSelect(partKey, idx) {
+    const sel = document.getElementById(`${partKey}-sel-${idx}`);
+    const card = document.getElementById(`${partKey}-card-${idx}`);
+    const fb = document.getElementById(`${partKey}-fb-${idx}`);
+    const item = data[partKey][idx];
+    const scoreSet = userScores[partKey === 'part0' ? 'p0' : partKey === 'part1' ? 'p1' : 'p2'];
+
+    if (!sel.value) {
+        card.className = 'question-card'; fb.style.display = 'none';
+        scoreSet.delete(idx); updateScore(); return;
+    }
+    fb.style.display = 'block';
+    if (sel.value === item.ans) {
+        card.className = 'question-card correct'; fb.style.color = '#166534';
+        fb.textContent = '✓ Correct!'; scoreSet.add(idx);
+    } else {
+        card.className = 'question-card incorrect'; fb.style.color = '#991b1b';
+        fb.textContent = `✗ Not quite — correct answer: "${item.ans}"`; scoreSet.delete(idx);
+    }
+    updateScore();
+}
+
+function buildMistakeSection() {
+    const container = document.getElementById('list-3');
+    container.innerHTML = '';
+    data.part3.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `part3-card-${idx}`;
+        card.innerHTML = `
+            <div class="q-text">
+                <span class="q-num">${idx + 1}</span>
+                <strong>Find &amp; fix the mistake:</strong>
+                <div class="mistake-sentence">${item.bad}</div>
+            </div>
+            <div class="mistake-controls">
+                <input type="text" id="part3-in-${idx}" placeholder="Type the corrected sentence or corrected verb..." onkeydown="if(event.key==='Enter') checkMistake(${idx})">
+                <button class="btn-check" onclick="checkMistake(${idx})">Check</button>
+            </div>
+            <div class="feedback-msg" id="part3-fb-${idx}"></div>
+            <div class="trick-box" id="part3-trick-${idx}">
+                <strong>💡 The Trick:</strong> ${item.trick}
+            </div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function normalize(str) {
+    return str.toLowerCase().replace(/[.!?,;:'"]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function checkMistake(idx) {
+    const input = document.getElementById(`part3-in-${idx}`).value;
+    const card = document.getElementById(`part3-card-${idx}`);
+    const fb = document.getElementById(`part3-fb-${idx}`);
+    const trick = document.getElementById(`part3-trick-${idx}`);
+    const item = data.part3[idx];
+    const cleanUser = normalize(input);
+    if (!cleanUser) return;
+
+    const isRight = item.ans.some(a => cleanUser === normalize(a) || cleanUser.includes(normalize(a)));
+    fb.style.display = 'block'; trick.style.display = 'block';
+    if (isRight) {
+        card.className = 'question-card correct'; fb.style.color = '#166534';
+        fb.textContent = `✓ Spot on! Model answer: "${item.display}"`; userScores.p3.add(idx);
+    } else {
+        card.className = 'question-card incorrect'; fb.style.color = '#991b1b';
+        fb.textContent = `✗ Good try! Correct version: "${item.display}"`; userScores.p3.delete(idx);
+    }
+    updateScore();
+}
+
+function resetAll() {
+    userScores.p0.clear(); userScores.p1.clear(); userScores.p2.clear(); userScores.p3.clear();
+    updateScore();
+    buildDropdownSection('part0', 'list-0');
+    buildDropdownSection('part1', 'list-1');
+    buildDropdownSection('part2', 'list-2');
+    buildMistakeSection();
+}
+
+buildDropdownSection('part0', 'list-0');
+buildDropdownSection('part1', 'list-1');
+buildDropdownSection('part2', 'list-2');
+buildMistakeSection();
+</script>
+
+</body>
+</html>
