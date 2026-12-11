@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lesson 10 – Art, Debate &amp; Summary Skills | Giorgia's English Portal</title>
+    <title>Lesson 10 – Art, Debate, Summary &amp; Routines | Giorgia's English Portal</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -209,66 +209,6 @@
             background: #f0fdfa;
         }
 
-        /* Debate Topic Cards */
-        .debate-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-            margin-top: 12px;
-        }
-
-        .debate-card {
-            background: #ffffff;
-            border: 1.5px solid #e9d5ff;
-            border-radius: 15px;
-            padding: 18px;
-            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.05);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .debate-card .topic-pill {
-            display: inline-block;
-            align-self: flex-start;
-            background: #f3e8ff;
-            color: var(--primary-purple);
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-        }
-
-        .debate-card h3 {
-            font-size: 1.04rem;
-            color: #1e293b;
-            line-height: 1.4;
-        }
-
-        .debate-card p {
-            font-size: 0.89rem;
-            color: var(--text-muted);
-        }
-
-        .side-split {
-            background: #faf5ff;
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 0.84rem;
-            border-left: 3px solid var(--primary-pink);
-        }
-
-        .side-split div {
-            margin-bottom: 4px;
-        }
-
-        .side-split div:last-child {
-            margin-bottom: 0;
-        }
-
         /* Useful Language Bank */
         .lang-grid {
             display: grid;
@@ -308,13 +248,13 @@
             border-radius: 12px;
             padding: 18px;
             margin-bottom: 16px;
-            font-size: 0.94rem;
+            font-size: 0.95rem;
             color: #1e293b;
         }
 
         .passage-box h4 {
             color: var(--primary-purple);
-            font-size: 1rem;
+            font-size: 1.02rem;
             margin-bottom: 8px;
         }
 
@@ -353,7 +293,7 @@
             color: var(--text-main);
         }
 
-        select, textarea {
+        select, textarea, input[type="text"] {
             font-family: inherit;
             font-size: 0.9rem;
             padding: 8px 12px;
@@ -366,12 +306,19 @@
             transition: border-color 0.2s;
         }
 
-        select:focus, textarea:focus {
+        select.inline-select {
+            width: auto;
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 0 4px;
+        }
+
+        select:focus, textarea:focus, input[type="text"]:focus {
             border-color: var(--primary-pink);
         }
 
         textarea {
-            min-height: 92px;
+            min-height: 88px;
             resize: vertical;
         }
 
@@ -453,7 +400,7 @@
             color: var(--error-text) !important;
         }
 
-        /* Provocative Quick-Fire Prompts */
+        /* Provocative & Topical Questions */
         .prompt-list {
             list-style: none;
             display: grid;
@@ -471,6 +418,45 @@
 
         .prompt-list li strong {
             color: var(--primary-pink);
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .topic-card {
+            background: #ffffff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 14px;
+            padding: 16px;
+        }
+
+        .topic-card h4 {
+            color: var(--primary-purple);
+            font-size: 0.98rem;
+            margin-bottom: 8px;
+        }
+
+        .topic-card ul {
+            padding-left: 18px;
+            font-size: 0.89rem;
+            color: var(--text-main);
+        }
+
+        .topic-card li {
+            margin-bottom: 6px;
+        }
+
+        .routine-sentence {
+            background: #fff;
+            border: 1px solid #e9d5ff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
         }
 
         /* Always-Visible Fixed Footer */
@@ -564,12 +550,12 @@
     </div>
 
     <header>
-        <div class="date-badge">11 Dec 2026 • Lesson 10 (B1+ Speaking &amp; Summary)</div>
-        <h1>Art, Ideas &amp; Debate: Critical Thinking in English</h1>
-        <p>Thought-provoking debates, art history dilemmas, structured summary exercises, and B1 listening practice.</p>
+        <div class="date-badge">11 Dec 2026 • Lesson 10 (B1 Speaking, Reading &amp; Routines)</div>
+        <h1>Art, Ideas &amp; Everyday Life: Speaking &amp; Summary Practice</h1>
+        <p>BBC listening practice, easier reading summaries, provocative and topical questions, and B1 habit &amp; routine activities.</p>
     </header>
 
-    <!-- SECTION 1: BBC LEARNING ENGLISH B1 LISTENING & VOCABULARY -->
+    <!-- SECTION 1: BBC LEARNING ENGLISH B1 LISTENING & VOCABULARY (KEPT AS IS) -->
     <section class="lesson-section">
         <h2 class="section-title">1. B1 Listening &amp; Vocabulary Warm-Up <span class="tag">BBC Learning English</span></h2>
 
@@ -610,117 +596,156 @@
         </div>
     </section>
 
-    <!-- SECTION 2: ART HISTORY & MODERN DILEMMAS FOR DEBATE -->
+    <!-- SECTION 2: EASIER SUMMARY EXERCISES -->
     <section class="lesson-section">
-        <h2 class="section-title">2. Four Big Debates: Art, History &amp; Society <span class="tag">Speaking</span></h2>
-        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 12px;">Choose two topics below. Prepare a 2-minute opening argument, then defend the opposite side!</p>
+        <h2 class="section-title">2. Easier Reading &amp; Summary Practice <span class="tag">B1 Reading</span></h2>
+        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 14px;">Read each short text and practise finding the <strong>main idea</strong> in clear, simple English.</p>
 
-        <div class="debate-grid">
-            <div class="debate-card">
-                <span class="topic-pill">Debate 1 • Cultural Heritage</span>
-                <h3>Should famous artworks be returned to their countries of origin?</h3>
-                <p>From the Parthenon Sculptures in London to Renaissance masterpieces in Paris, universal museums hold treasures taken centuries ago.</p>
-                <div class="side-split">
-                    <div><strong>Side A (Return):</strong> Art belongs to the culture that created it; keeping it abroad continues historical injustice.</div>
-                    <div><strong>Side B (Keep):</strong> Global museums protect fragile works and let millions of international visitors see them side by side.</div>
-                </div>
-            </div>
-
-            <div class="debate-card">
-                <span class="topic-pill">Debate 2 • Technology &amp; Aesthetics</span>
-                <h3>Can AI-generated images ever be considered "real art"?</h3>
-                <p>In Renaissance workshops, masters designed compositions while apprentices painted backgrounds. Today, artists type prompts into algorithms trained on millions of paintings.</p>
-                <div class="side-split">
-                    <div><strong>Side A (Yes):</strong> AI is just a new brush; human imagination, curation, and emotion still guide the final vision.</div>
-                    <div><strong>Side B (No):</strong> Art requires lived human struggle, intention, and physical craft, not statistical remixing.</div>
-                </div>
-            </div>
-
-            <div class="debate-card">
-                <span class="topic-pill">Debate 3 • Ethics vs. Genius</span>
-                <h3>Should we separate a controversial artist from their masterpiece?</h3>
-                <p>Caravaggio lived a violent life on the run from the law, yet his use of chiaroscuro changed Western painting forever.</p>
-                <div class="side-split">
-                    <div><strong>Side A (Separate):</strong> Once created, a painting speaks for itself; judging art purely by morality erases history.</div>
-                    <div><strong>Side B (Connect):</strong> An artist's worldview shapes their work, and celebrating the art can excuse harmful behaviour.</div>
-                </div>
-            </div>
-
-            <div class="debate-card">
-                <span class="topic-pill">Debate 4 • Activism &amp; Museums</span>
-                <h3>Is targeting famous paintings in galleries a legitimate form of protest?</h3>
-                <p>Climate activists have thrown soup at protective glass over Van Gogh's <em>Sunflowers</em> and glued themselves to Botticelli's <em>Primavera</em>.</p>
-                <div class="side-split">
-                    <div><strong>Side A (Effective):</strong> No real damage is done behind glass, and shock tactics force global media to talk about urgent crises.</div>
-                    <div><strong>Side B (Counterproductive):</strong> Attacking shared cultural heritage alienates ordinary people and turns public sympathy away.</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: SUMMARY EXERCISES (READING -> CONDENSING) -->
-    <section class="lesson-section">
-        <h2 class="section-title">3. Summary Skills: Reading &amp; Condensing <span class="tag">Writing &amp; Logic</span></h2>
-        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 14px;">A great B1+/B2 summary captures the <strong>core argument</strong> in your own words without copying long sentences or adding personal opinions.</p>
-
-        <!-- Passage A -->
+        <!-- Easier Passage A -->
         <div class="passage-box">
-            <h4>Text A: How Photography Set Painting Free</h4>
-            <p>Until the mid-nineteenth century, one of a painter's most important jobs was to record reality accurately. Wealthy families, monarchs, and historians relied on portraits and landscapes to preserve how people and places looked. When photography arrived in 1839, many artists feared their profession was doomed. Why pay a painter for months of work when a camera could capture a face in seconds?</p>
-            <p>Instead of killing painting, however, photography liberated it. Freed from the duty of copying the visible world, painters began asking a radically new question: what can paint express that a lens never can? Within decades, Impressionists focused on fleeting light and atmosphere, Expressionists painted raw inner emotion, and abstract pioneers abandoned recognizable objects altogether.</p>
+            <h4>Text A: How Cameras Changed Painting</h4>
+            <p>Before cameras existed, painters often had to copy real people and places very carefully. Kings, families, and cities paid artists to paint portraits and views of towns so people could remember how they looked.</p>
+            <p>When photography became popular in the 1800s, many painters worried they would lose their jobs because a camera was much faster. However, artists soon started painting in new ways. Instead of copying real life like a photo, many painters began to focus more on colour, light, and feelings.</p>
         </div>
 
         <div class="exercise-box">
-            <h4>Exercise 3A: Choose the Best One-Sentence Summary of Text A</h4>
+            <h4>Exercise 2A: Pick the Best Short Summary of Text A</h4>
             <div class="q-item">
-                <label for="sum_choice">Which option summarises Text A most accurately and objectively?</label>
+                <label for="sum_choice">Which sentence best summarises Text A?</label>
                 <select id="sum_choice">
                     <option value="">-- select the best summary --</option>
-                    <option value="opt1">A. Photography was invented in 1839 and immediately destroyed the careers of portrait painters across Europe.</option>
-                    <option value="opt2">B. Although painters initially feared photography would replace them, the camera actually freed painting to explore light, emotion, and abstraction rather than literal realism.</option>
-                    <option value="opt3">C. Impressionism and Expressionism are much more interesting than traditional portraits because cameras take better realistic pictures.</option>
+                    <option value="opt1">A. Cameras stopped people from buying paintings in the 1800s.</option>
+                    <option value="opt2">B. At first, painters worried about cameras, but photography helped artists explore new styles, colours, and feelings.</option>
+                    <option value="opt3">C. Taking photos is easier than painting a portrait of a king.</option>
                 </select>
             </div>
-            <button class="check-btn" onclick="checkSummaryChoice()">Check Summary Choice</button>
+            <button class="check-btn" onclick="checkSummaryChoice()">Check Answer</button>
             <div id="fb_sum_choice" class="feedback"></div>
         </div>
 
-        <!-- Passage B -->
+        <!-- Easier Passage B -->
         <div class="passage-box" style="margin-top: 22px;">
-            <h4>Text B: The Hidden Story Inside Renaissance Blue</h4>
-            <p>If you look closely at fifteenth-century Italian altarpieces, one colour stands out with astonishing brilliance: ultramarine blue. Unlike earth pigments made from local clay or minerals, true ultramarine was ground from lapis lazuli, a semi-precious stone mined almost exclusively in the mountains of Badakhshan, in modern-day Afghanistan. Merchants carried the stone thousands of miles across deserts and seas to Venice, making it even more expensive than gold.</p>
-            <p>Because of its extraordinary cost, patrons signed strict legal contracts specifying exactly how much ultramarine an artist had to use and where it should appear. Consequently, painters reserved this precious blue for the most sacred figures, especially the robes of the Virgin Mary. What modern museum visitors admire simply as a beautiful colour was, to a Renaissance viewer, an unmistakable display of both religious devotion and immense financial wealth.</p>
+            <h4>Text B: Why Blue Paint Was So Expensive in the Past</h4>
+            <p>In old European paintings, bright blue paint was once more expensive than gold. Artists made it from a blue stone called lapis lazuli, which came from far away—mainly from mines in what is now Afghanistan.</p>
+            <p>Traders had to travel a long way to bring the stone to Europe, and grinding it into powder took time. Because it cost so much, rich people who paid for paintings asked artists to use bright blue mostly for very important figures, such as the Virgin Mary.</p>
         </div>
 
         <div class="exercise-box">
-            <h4>Exercise 3B: Write Your Own Summary (Target: 35–50 words)</h4>
+            <h4>Exercise 2B: Write Your Own Short Summary (Target: 25–45 words)</h4>
             <div class="q-item">
-                <label for="user_summary">Summarise Text B in 2 sentences using your own words. Focus on: (1) where ultramarine came from and why it was costly, and (2) what its use signified to Renaissance viewers.</label>
-                <textarea id="user_summary" oninput="updateWordCount()" placeholder="Write your 2-sentence summary here..."></textarea>
-                <div class="word-counter" id="word_count">Words: 0 (Target: 35–50 words)</div>
+                <label for="user_summary">In 1–2 simple sentences, summarise why bright blue paint was expensive and how artists used it.</label>
+                <textarea id="user_summary" oninput="updateWordCount()" placeholder="Write your short summary here..."></textarea>
+                <div class="word-counter" id="word_count">Words: 0 (Target: 25–45 words)</div>
             </div>
             <button class="check-btn" onclick="checkWordRange()">Check Length</button>
-            <button class="model-btn" onclick="toggleModel()">Show Model Summary</button>
+            <button class="model-btn" onclick="toggleModel()">Show Example Summary</button>
             <div id="fb_sum_write" class="feedback"></div>
             <div id="model_box" class="model-answer">
-                <strong>Model Summary (44 words):</strong><br>
-                In the Renaissance, ultramarine blue was more expensive than gold because it came from lapis lazuli mined in Afghanistan and shipped to Venice. Therefore, patrons controlled its use carefully, and the pigment signalled both deep religious respect and great wealth to viewers.
+                <strong>Example Summary (33 words):</strong><br>
+                Bright blue paint was very expensive in the past because the stone came from far away and took work to prepare. As a result, artists mainly used it for important figures in paintings.
             </div>
         </div>
     </section>
 
-    <!-- SECTION 4: QUICK-FIRE PROVOCATIVE QUESTIONS -->
-    <section class="lesson-section" style="margin-bottom: 0;">
-        <h2 class="section-title">4. Provocative Questions for Rapid Debate <span class="tag">1-Minute Challenge</span></h2>
-        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 8px;">Pick a number from 1 to 6. You have 10 seconds to think and 60 seconds to speak without stopping!</p>
+    <!-- SECTION 3: 4 PROVOCATIVE QUESTIONS + GENERAL TOPICAL QUESTIONS -->
+    <section class="lesson-section">
+        <h2 class="section-title">3. Provocative Questions &amp; General Topics <span class="tag">Speaking</span></h2>
+
+        <h3 style="font-size: 1.05rem; color: #be185d; margin-bottom: 6px;">Four Provocative Questions</h3>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 8px;">Share an honest, bold opinion on each one—even if you change your mind halfway through!</p>
         <ul class="prompt-list">
-            <li><strong>1. The Time-Travel Dilemma:</strong> If you could spend one afternoon watching any artist at work in their studio, who would you choose and what single question would you ask them?</li>
-            <li><strong>2. The Value Paradox:</strong> Why can a blank canvas or a banana taped to a wall sell for millions of euros while a brilliantly painted street mural earns nothing?</li>
-            <li><strong>3. Restoration vs. Time:</strong> Should ancient frescoes and statues be restored to look bright and brand-new, or left faded so we can see their real age?</li>
-            <li><strong>4. Art in School:</strong> Most school systems treat Maths and Science as essential while treating Art History as optional. What does a society lose when it undervalues visual literacy?</li>
-            <li><strong>5. Social Media &amp; Museums:</strong> Are people visiting famous galleries today to genuinely experience art, or simply to collect proof for Instagram and TikTok?</li>
-            <li><strong>6. Defining Beauty:</strong> Does art have to be beautiful to be great, or can something disturbing, ugly, or uncomfortable be a masterpiece?</li>
+            <li><strong>1.</strong> Should famous artworks kept in foreign museums be sent back to their home countries, or stay where millions of tourists already visit them?</li>
+            <li><strong>2.</strong> Can art made with AI ever feel as meaningful as art made by a person?</li>
+            <li><strong>3.</strong> Is it okay for protesters to target famous paintings in galleries to get news coverage for big issues like climate change?</li>
+            <li><strong>4.</strong> Do people visit famous museums today to really look at art, or mostly to take photos for social media?</li>
         </ul>
+
+        <h3 style="font-size: 1.05rem; color: var(--primary-purple); margin-top: 20px; margin-bottom: 6px;">General Topical Questions &amp; Ideas to Discuss</h3>
+        <div class="topic-grid">
+            <div class="topic-card">
+                <h4>🎨 Art, Music &amp; Culture</h4>
+                <ul>
+                    <li>What kind of art, music, or film do you enjoy most in your free time?</li>
+                    <li>Do you prefer visiting museums or seeing street art and murals outdoors?</li>
+                    <li>How has the internet changed the way we discover new music or artists?</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h4>🌍 Travel, City &amp; Modern Life</h4>
+                <ul>
+                    <li>What makes a city or town feel welcoming and lively to live in?</li>
+                    <li>How do you like to spend a relaxing weekend when you have no big plans?</li>
+                    <li>What is one small change that improves everyday life in your area?</li>
+                </ul>
+            </div>
+            <div class="topic-card">
+                <h4>💡 Learning &amp; Personal Growth</h4>
+                <ul>
+                    <li>What is something new you would like to learn or get better at this year?</li>
+                    <li>Do you learn better by listening, reading, talking, or trying things out?</li>
+                    <li>What advice would you give someone starting to learn English?</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: B1 HABITS & ROUTINES (CONVERSATION + EXERCISES) -->
+    <section class="lesson-section" style="margin-bottom: 0;">
+        <h2 class="section-title">4. B1 Focus: Habits &amp; Daily Routines <span class="tag">B1 Grammar &amp; Speaking</span></h2>
+
+        <div class="topic-card" style="margin-bottom: 16px;">
+            <h4>💬 Conversation Ideas: Habits &amp; Routines (B1)</h4>
+            <ul>
+                <li><strong>Morning vs. Evening:</strong> Are you a morning person or a night owl? What is the first thing you do after waking up?</li>
+                <li><strong>Good &amp; Bad Habits:</strong> What is one healthy habit you keep up easily, and one habit (like checking your phone late at night) you want to change?</li>
+                <li><strong>How Routines Change:</strong> How is your weekday routine different from your weekend routine? How did your daily habits use to be different a few years ago?</li>
+                <li><strong>Small Rituals:</strong> Do you have a special routine before starting work/study or before going to sleep (like having tea, listening to a podcast, or making a to-do list)?</li>
+            </ul>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 4A: Complete the Routine Sentences (B1)</h4>
+            <div class="routine-sentence">
+                1. I <select class="inline-select" id="hab1">
+                    <option value="">-- choose --</option>
+                    <option value="usually">usually</option>
+                    <option value="ever">ever</option>
+                </select> drink a big glass of water before my morning coffee.
+            </div>
+            <div class="routine-sentence">
+                2. She <select class="inline-select" id="hab2">
+                    <option value="">-- choose --</option>
+                    <option value="is going">is going</option>
+                    <option value="goes">goes</option>
+                </select> for a walk after dinner three or four times a week.
+            </div>
+            <div class="routine-sentence">
+                3. When I was a student, I <select class="inline-select" id="hab3">
+                    <option value="">-- choose --</option>
+                    <option value="used to">used to</option>
+                    <option value="use to">use to</option>
+                </select> stay up much later than I do now.
+            </div>
+            <div class="routine-sentence">
+                4. We try not to look at screens <select class="inline-select" id="hab4">
+                    <option value="">-- choose --</option>
+                    <option value="for an hour">for an hour</option>
+                    <option value="since an hour">since an hour</option>
+                </select> before going to bed.
+            </div>
+            <button class="check-btn" onclick="checkHabitsQuiz()">Check B1 Grammar</button>
+            <div id="fb_habits" class="feedback"></div>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 4B: Your Routine &amp; Habit Reflection (B1 Writing / Speaking Prep)</h4>
+            <div class="q-item">
+                <label for="routine_notes">Write 2–3 sentences about your own habits or routines (for example: a daily habit, how often you do it, or a habit you used to have).</label>
+                <textarea id="routine_notes" placeholder="Example: On weekdays, I usually wake up around seven and listen to the radio while getting ready. A few years ago, I used to drink much more coffee..."></textarea>
+            </div>
+            <button class="check-btn" onclick="checkRoutineNote()">Check My Note</button>
+            <div id="fb_routine_note" class="feedback"></div>
+        </div>
     </section>
 </div>
 
@@ -769,19 +794,19 @@
             sel.className = "correct-field";
             fb.style.background = "#dcfce7";
             fb.style.color = "#166534";
-            fb.innerHTML = "🎉 Spot on! Option B captures both the initial fear and the positive shift toward abstraction without adding personal opinion.";
+            fb.innerHTML = "🎉 Nice job! Option B covers the main idea clearly and simply.";
         } else {
             sel.className = "wrong-field";
             fb.style.background = "#fee2e2";
             fb.style.color = "#991b1b";
-            fb.innerHTML = "Not quite. Option A is factually false according to the text, and Option C adds personal judgment ('much more interesting'). Try again!";
+            fb.innerHTML = "Not quite. Look for the option that covers both the early worry and how painting changed.";
         }
     }
 
     function updateWordCount() {
         const text = document.getElementById("user_summary").value.trim();
         const words = text ? text.split(/\s+/).length : 0;
-        document.getElementById("word_count").textContent = `Words: ${words} (Target: 35–50 words)`;
+        document.getElementById("word_count").textContent = `Words: ${words} (Target: 25–45 words)`;
     }
 
     function checkWordRange() {
@@ -789,10 +814,10 @@
         const words = text ? text.split(/\s+/).length : 0;
         const fb = document.getElementById("fb_sum_write");
         fb.style.display = "block";
-        if (words >= 35 && words <= 50) {
+        if (words >= 25 && words <= 45) {
             fb.style.background = "#dcfce7";
             fb.style.color = "#166534";
-            fb.innerHTML = `✅ Great length (${words} words)! Now compare your ideas with the Model Summary button.`;
+            fb.innerHTML = `✅ Great length (${words} words)! Compare it with the Example Summary if you'd like.`;
         } else if (words === 0) {
             fb.style.background = "#fee2e2";
             fb.style.color = "#991b1b";
@@ -800,7 +825,7 @@
         } else {
             fb.style.background = "#fef3c7";
             fb.style.color = "#92400e";
-            fb.innerHTML = `You wrote ${words} words. Aim for 35–50 words so it is concise yet complete.`;
+            fb.innerHTML = `You wrote ${words} words. Try to keep it between 25 and 45 words.`;
         }
     }
 
@@ -808,7 +833,55 @@
         const box = document.getElementById("model_box");
         box.style.display = box.style.display === "block" ? "none" : "block";
     }
+
+    function checkHabitsQuiz() {
+        const answers = {
+            hab1: "usually",
+            hab2: "goes",
+            hab3: "used to",
+            hab4: "for an hour"
+        };
+        let score = 0;
+        Object.keys(answers).forEach((id) => {
+            const el = document.getElementById(id);
+            el.classList.remove("correct-field", "wrong-field");
+            if (el.value === answers[id]) {
+                el.classList.add("correct-field");
+                score++;
+            } else {
+                el.classList.add("wrong-field");
+            }
+        });
+        const fb = document.getElementById("fb_habits");
+        fb.style.display = "block";
+        if (score === 4) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = "🌟 4/4! Great work with habits, present simple routines, and 'used to'.";
+        } else {
+            fb.style.background = "#fef3c7";
+            fb.style.color = "#92400e";
+            fb.innerHTML = `You got ${score}/4 right. Try the highlighted ones again!`;
+        }
+    }
+
+    function checkRoutineNote() {
+        const text = document.getElementById("routine_notes").value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const fb = document.getElementById("fb_routine_note");
+        fb.style.display = "block";
+        if (words >= 8) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = `✅ Great start (${words} words)! Ready to read aloud and discuss in your lesson.`;
+        } else {
+            fb.style.background = "#fee2e2";
+            fb.style.color = "#991b1b";
+            fb.innerHTML = "Write at least a full sentence or two about your routine first.";
+        }
+    }
 </script>
 
 </body>
 </html>
+```[cite: 1]
