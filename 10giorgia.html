@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10 – Art, Debate &amp; Summary Skills | Giorgia's English Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pastel-pink: #fff0f5;
+            --bg-pastel-lavender: #f3e8ff;
+            --bg-pastel-blue: #ebf8ff;
+            --primary-purple: #8b5cf6;
+            --primary-pink: #ec4899;
+            --accent-teal: #0d9488;
+            --accent-amber: #d97706;
+            --text-main: #2d3748;
+            --text-muted: #4a5568;
+            --card-bg: #ffffff;
+            --border-radius: 20px;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--bg-pastel-lavender) 0%, var(--bg-pastel-pink) 50%, var(--bg-pastel-blue) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 20px 82px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.65;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.12);
+            padding: 32px 28px;
+            margin-bottom: 18px;
+        }
+
+        /* Top Navigation & Logo Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #f3e8ff;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 0.92rem;
+            background: #faf5ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #e9d5ff;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: var(--primary-purple);
+            color: #fff;
+        }
+
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #fce7f3;
+            color: #be185d;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Section Cards */
+        .lesson-section {
+            background: #fdfcff;
+            border: 2px solid #f3e8ff;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            font-size: 1.32rem;
+            color: var(--primary-pink);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed #fbcfe8;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .section-title span.tag {
+            font-size: 0.75rem;
+            background: var(--primary-purple);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        /* BBC Resource Banner */
+        .bbc-card {
+            background: linear-gradient(135deg, #f0fdfa, #ebf8ff);
+            border: 2px solid #99f6e4;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bbc-card h3 {
+            color: var(--accent-teal);
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bbc-card p {
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .bbc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .bbc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-teal);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 12px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .bbc-btn:hover {
+            background: #0f766e;
+            transform: translateY(-2px);
+        }
+
+        .bbc-btn.secondary {
+            background: #fff;
+            color: var(--accent-teal);
+            border: 1.5px solid var(--accent-teal);
+        }
+
+        .bbc-btn.secondary:hover {
+            background: #f0fdfa;
+        }
+
+        /* Debate Topic Cards */
+        .debate-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .debate-card {
+            background: #ffffff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 15px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .debate-card .topic-pill {
+            display: inline-block;
+            align-self: flex-start;
+            background: #f3e8ff;
+            color: var(--primary-purple);
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .debate-card h3 {
+            font-size: 1.04rem;
+            color: #1e293b;
+            line-height: 1.4;
+        }
+
+        .debate-card p {
+            font-size: 0.89rem;
+            color: var(--text-muted);
+        }
+
+        .side-split {
+            background: #faf5ff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            border-left: 3px solid var(--primary-pink);
+        }
+
+        .side-split div {
+            margin-bottom: 4px;
+        }
+
+        .side-split div:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Useful Language Bank */
+        .lang-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .lang-box {
+            background: #fff;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .lang-box h4 {
+            font-size: 0.92rem;
+            color: #be185d;
+            margin-bottom: 6px;
+        }
+
+        .lang-box ul {
+            padding-left: 16px;
+            font-size: 0.86rem;
+            color: var(--text-main);
+        }
+
+        .lang-box li {
+            margin-bottom: 4px;
+        }
+
+        /* Reading Passages for Summary Practice */
+        .passage-box {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-left: 5px solid var(--primary-purple);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 16px;
+            font-size: 0.94rem;
+            color: #1e293b;
+        }
+
+        .passage-box h4 {
+            color: var(--primary-purple);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .passage-box p {
+            margin-bottom: 10px;
+        }
+
+        .passage-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Interactive Exercises */
+        .exercise-box {
+            background: linear-gradient(135deg, #faf5ff, #fff5f7);
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+
+        .exercise-box h4 {
+            font-size: 1.05rem;
+            color: #be185d;
+            margin-bottom: 12px;
+        }
+
+        .q-item {
+            margin-bottom: 14px;
+            font-size: 0.93rem;
+        }
+
+        .q-item label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        select, textarea {
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--text-main);
+            outline: none;
+            width: 100%;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, textarea:focus {
+            border-color: var(--primary-pink);
+        }
+
+        textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        .word-counter {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: right;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 9px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .model-btn {
+            background: #fff;
+            color: var(--primary-purple);
+            border: 1.5px solid var(--primary-purple);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 8px;
+            margin-left: 8px;
+            transition: all 0.2s;
+        }
+
+        .model-btn:hover {
+            background: #faf5ff;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .model-answer {
+            margin-top: 10px;
+            background: #f0fdfa;
+            border: 1.5px solid #99f6e4;
+            color: #115e59;
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            display: none;
+        }
+
+        .correct-field {
+            background-color: var(--success-bg) !important;
+            border-color: #22c55e !important;
+            color: var(--success-text) !important;
+        }
+
+        .wrong-field {
+            background-color: var(--error-bg) !important;
+            border-color: #ef4444 !important;
+            color: var(--error-text) !important;
+        }
+
+        /* Provocative Quick-Fire Prompts */
+        .prompt-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .prompt-list li {
+            background: #fff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+        }
+
+        .prompt-list li strong {
+            color: var(--primary-pink);
+        }
+
+        /* Always-Visible Fixed Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-top: 1px solid #e9d5ff;
+            box-shadow: 0 -4px 14px rgba(139, 92, 246, 0.08);
+            padding: 8px 16px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 880px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-left img {
+            height: 22px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-pink);
+            text-decoration: underline;
+        }
+
+        .footer-links svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 96px;
+            }
+            .container {
+                padding: 20px 16px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="index.html" class="back-link">← Back to Portal</a>
+        <img src="jw_trans.png" alt="JW English Logo" class="brand-logo">
+    </div>
+
+    <header>
+        <div class="date-badge">11 Dec 2026 • Lesson 10 (B1+ Speaking &amp; Summary)</div>
+        <h1>Art, Ideas &amp; Debate: Critical Thinking in English</h1>
+        <p>Thought-provoking debates, art history dilemmas, structured summary exercises, and B1 listening practice.</p>
+    </header>
+
+    <!-- SECTION 1: BBC LEARNING ENGLISH B1 LISTENING & VOCABULARY -->
+    <section class="lesson-section">
+        <h2 class="section-title">1. B1 Listening &amp; Vocabulary Warm-Up <span class="tag">BBC Learning English</span></h2>
+
+        <div class="bbc-card">
+            <h3>🎧 BBC Learning English (B1 Intermediate): 6 Minute English</h3>
+            <p><strong>6 Minute English</strong> is tailored specifically for B1/B2 intermediate learners, featuring natural British English, downloadable audio, a full transcript, and vocabulary quizzes. Start with the episode <em>"Are artistic brains different?"</em> or explore the full B1 Intermediate Course hub:</p>
+            <div class="bbc-links">
+                <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english_2022/ep-221006" target="_blank" class="bbc-btn">▶ Listen: Are Artistic Brains Different?</a>
+                <a href="https://www.bbc.co.uk/learningenglish/english/course/intermediate" target="_blank" class="bbc-btn secondary">📚 BBC B1 Intermediate Course</a>
+            </div>
+        </div>
+
+        <div class="lang-grid">
+            <div class="lang-box">
+                <h4>🗣️ Expressing a Strong Opinion</h4>
+                <ul>
+                    <li><em>From my perspective, art should...</em></li>
+                    <li><em>I'm convinced that creativity requires...</em></li>
+                    <li><em>What strikes me most about this is...</em></li>
+                </ul>
+            </div>
+            <div class="lang-box">
+                <h4>⚖️ Weighing Both Sides</h4>
+                <ul>
+                    <li><em>On the one hand... on the other hand...</em></li>
+                    <li><em>While I see the point about X, I still feel...</em></li>
+                    <li><em>It depends largely on the historical context.</em></li>
+                </ul>
+            </div>
+            <div class="lang-box">
+                <h4>🔗 Summarising &amp; Concluding</h4>
+                <ul>
+                    <li><em>To put it simply, the author argues that...</em></li>
+                    <li><em>The main takeaway from this text is...</em></li>
+                    <li><em>Ultimately, both viewpoints highlight...</em></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ART HISTORY & MODERN DILEMMAS FOR DEBATE -->
+    <section class="lesson-section">
+        <h2 class="section-title">2. Four Big Debates: Art, History &amp; Society <span class="tag">Speaking</span></h2>
+        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 12px;">Choose two topics below. Prepare a 2-minute opening argument, then defend the opposite side!</p>
+
+        <div class="debate-grid">
+            <div class="debate-card">
+                <span class="topic-pill">Debate 1 • Cultural Heritage</span>
+                <h3>Should famous artworks be returned to their countries of origin?</h3>
+                <p>From the Parthenon Sculptures in London to Renaissance masterpieces in Paris, universal museums hold treasures taken centuries ago.</p>
+                <div class="side-split">
+                    <div><strong>Side A (Return):</strong> Art belongs to the culture that created it; keeping it abroad continues historical injustice.</div>
+                    <div><strong>Side B (Keep):</strong> Global museums protect fragile works and let millions of international visitors see them side by side.</div>
+                </div>
+            </div>
+
+            <div class="debate-card">
+                <span class="topic-pill">Debate 2 • Technology &amp; Aesthetics</span>
+                <h3>Can AI-generated images ever be considered "real art"?</h3>
+                <p>In Renaissance workshops, masters designed compositions while apprentices painted backgrounds. Today, artists type prompts into algorithms trained on millions of paintings.</p>
+                <div class="side-split">
+                    <div><strong>Side A (Yes):</strong> AI is just a new brush; human imagination, curation, and emotion still guide the final vision.</div>
+                    <div><strong>Side B (No):</strong> Art requires lived human struggle, intention, and physical craft, not statistical remixing.</div>
+                </div>
+            </div>
+
+            <div class="debate-card">
+                <span class="topic-pill">Debate 3 • Ethics vs. Genius</span>
+                <h3>Should we separate a controversial artist from their masterpiece?</h3>
+                <p>Caravaggio lived a violent life on the run from the law, yet his use of chiaroscuro changed Western painting forever.</p>
+                <div class="side-split">
+                    <div><strong>Side A (Separate):</strong> Once created, a painting speaks for itself; judging art purely by morality erases history.</div>
+                    <div><strong>Side B (Connect):</strong> An artist's worldview shapes their work, and celebrating the art can excuse harmful behaviour.</div>
+                </div>
+            </div>
+
+            <div class="debate-card">
+                <span class="topic-pill">Debate 4 • Activism &amp; Museums</span>
+                <h3>Is targeting famous paintings in galleries a legitimate form of protest?</h3>
+                <p>Climate activists have thrown soup at protective glass over Van Gogh's <em>Sunflowers</em> and glued themselves to Botticelli's <em>Primavera</em>.</p>
+                <div class="side-split">
+                    <div><strong>Side A (Effective):</strong> No real damage is done behind glass, and shock tactics force global media to talk about urgent crises.</div>
+                    <div><strong>Side B (Counterproductive):</strong> Attacking shared cultural heritage alienates ordinary people and turns public sympathy away.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SUMMARY EXERCISES (READING -> CONDENSING) -->
+    <section class="lesson-section">
+        <h2 class="section-title">3. Summary Skills: Reading &amp; Condensing <span class="tag">Writing &amp; Logic</span></h2>
+        <p style="font-size: 0.93rem; color: var(--text-muted); margin-bottom: 14px;">A great B1+/B2 summary captures the <strong>core argument</strong> in your own words without copying long sentences or adding personal opinions.</p>
+
+        <!-- Passage A -->
+        <div class="passage-box">
+            <h4>Text A: How Photography Set Painting Free</h4>
+            <p>Until the mid-nineteenth century, one of a painter's most important jobs was to record reality accurately. Wealthy families, monarchs, and historians relied on portraits and landscapes to preserve how people and places looked. When photography arrived in 1839, many artists feared their profession was doomed. Why pay a painter for months of work when a camera could capture a face in seconds?</p>
+            <p>Instead of killing painting, however, photography liberated it. Freed from the duty of copying the visible world, painters began asking a radically new question: what can paint express that a lens never can? Within decades, Impressionists focused on fleeting light and atmosphere, Expressionists painted raw inner emotion, and abstract pioneers abandoned recognizable objects altogether.</p>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 3A: Choose the Best One-Sentence Summary of Text A</h4>
+            <div class="q-item">
+                <label for="sum_choice">Which option summarises Text A most accurately and objectively?</label>
+                <select id="sum_choice">
+                    <option value="">-- select the best summary --</option>
+                    <option value="opt1">A. Photography was invented in 1839 and immediately destroyed the careers of portrait painters across Europe.</option>
+                    <option value="opt2">B. Although painters initially feared photography would replace them, the camera actually freed painting to explore light, emotion, and abstraction rather than literal realism.</option>
+                    <option value="opt3">C. Impressionism and Expressionism are much more interesting than traditional portraits because cameras take better realistic pictures.</option>
+                </select>
+            </div>
+            <button class="check-btn" onclick="checkSummaryChoice()">Check Summary Choice</button>
+            <div id="fb_sum_choice" class="feedback"></div>
+        </div>
+
+        <!-- Passage B -->
+        <div class="passage-box" style="margin-top: 22px;">
+            <h4>Text B: The Hidden Story Inside Renaissance Blue</h4>
+            <p>If you look closely at fifteenth-century Italian altarpieces, one colour stands out with astonishing brilliance: ultramarine blue. Unlike earth pigments made from local clay or minerals, true ultramarine was ground from lapis lazuli, a semi-precious stone mined almost exclusively in the mountains of Badakhshan, in modern-day Afghanistan. Merchants carried the stone thousands of miles across deserts and seas to Venice, making it even more expensive than gold.</p>
+            <p>Because of its extraordinary cost, patrons signed strict legal contracts specifying exactly how much ultramarine an artist had to use and where it should appear. Consequently, painters reserved this precious blue for the most sacred figures, especially the robes of the Virgin Mary. What modern museum visitors admire simply as a beautiful colour was, to a Renaissance viewer, an unmistakable display of both religious devotion and immense financial wealth.</p>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 3B: Write Your Own Summary (Target: 35–50 words)</h4>
+            <div class="q-item">
+                <label for="user_summary">Summarise Text B in 2 sentences using your own words. Focus on: (1) where ultramarine came from and why it was costly, and (2) what its use signified to Renaissance viewers.</label>
+                <textarea id="user_summary" oninput="updateWordCount()" placeholder="Write your 2-sentence summary here..."></textarea>
+                <div class="word-counter" id="word_count">Words: 0 (Target: 35–50 words)</div>
+            </div>
+            <button class="check-btn" onclick="checkWordRange()">Check Length</button>
+            <button class="model-btn" onclick="toggleModel()">Show Model Summary</button>
+            <div id="fb_sum_write" class="feedback"></div>
+            <div id="model_box" class="model-answer">
+                <strong>Model Summary (44 words):</strong><br>
+                In the Renaissance, ultramarine blue was more expensive than gold because it came from lapis lazuli mined in Afghanistan and shipped to Venice. Therefore, patrons controlled its use carefully, and the pigment signalled both deep religious respect and great wealth to viewers.
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: QUICK-FIRE PROVOCATIVE QUESTIONS -->
+    <section class="lesson-section" style="margin-bottom: 0;">
+        <h2 class="section-title">4. Provocative Questions for Rapid Debate <span class="tag">1-Minute Challenge</span></h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 8px;">Pick a number from 1 to 6. You have 10 seconds to think and 60 seconds to speak without stopping!</p>
+        <ul class="prompt-list">
+            <li><strong>1. The Time-Travel Dilemma:</strong> If you could spend one afternoon watching any artist at work in their studio, who would you choose and what single question would you ask them?</li>
+            <li><strong>2. The Value Paradox:</strong> Why can a blank canvas or a banana taped to a wall sell for millions of euros while a brilliantly painted street mural earns nothing?</li>
+            <li><strong>3. Restoration vs. Time:</strong> Should ancient frescoes and statues be restored to look bright and brand-new, or left faded so we can see their real age?</li>
+            <li><strong>4. Art in School:</strong> Most school systems treat Maths and Science as essential while treating Art History as optional. What does a society lose when it undervalues visual literacy?</li>
+            <li><strong>5. Social Media &amp; Museums:</strong> Are people visiting famous galleries today to genuinely experience art, or simply to collect proof for Instagram and TikTok?</li>
+            <li><strong>6. Defining Beauty:</strong> Does art have to be beautiful to be great, or can something disturbing, ugly, or uncomfortable be a masterpiece?</li>
+        </ul>
+    </section>
+</div>
+
+<!-- Always-Visible Fixed Footer -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-left">
+            <img src="jw_trans.png" alt="JW Logo">
+            <span>© 2026 James Wynne</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://jiwynne72-tech.github.io/james/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                web
+            </a>
+            <a href="mailto:jwenglish@outlook.it">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                email
+            </a>
+            <a href="https://wa.me/393515316723" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.43-.14-.98-.32-1.68-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>
+                whatsapp
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                fb
+            </a>
+            <a href="https://www.youtube.com/@jameswynne72" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                youtube
+            </a>
+            <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                linkedin
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function checkSummaryChoice() {
+        const sel = document.getElementById("sum_choice");
+        const fb = document.getElementById("fb_sum_choice");
+        fb.style.display = "block";
+        if (sel.value === "opt2") {
+            sel.className = "correct-field";
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = "🎉 Spot on! Option B captures both the initial fear and the positive shift toward abstraction without adding personal opinion.";
+        } else {
+            sel.className = "wrong-field";
+            fb.style.background = "#fee2e2";
+            fb.style.color = "#991b1b";
+            fb.innerHTML = "Not quite. Option A is factually false according to the text, and Option C adds personal judgment ('much more interesting'). Try again!";
+        }
+    }
+
+    function updateWordCount() {
+        const text = document.getElementById("user_summary").value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        document.getElementById("word_count").textContent = `Words: ${words} (Target: 35–50 words)`;
+    }
+
+    function checkWordRange() {
+        const text = document.getElementById("user_summary").value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const fb = document.getElementById("fb_sum_write");
+        fb.style.display = "block";
+        if (words >= 35 && words <= 50) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = `✅ Great length (${words} words)! Now compare your ideas with the Model Summary button.`;
+        } else if (words === 0) {
+            fb.style.background = "#fee2e2";
+            fb.style.color = "#991b1b";
+            fb.innerHTML = "Write your summary first before checking the word count.";
+        } else {
+            fb.style.background = "#fef3c7";
+            fb.style.color = "#92400e";
+            fb.innerHTML = `You wrote ${words} words. Aim for 35–50 words so it is concise yet complete.`;
+        }
+    }
+
+    function toggleModel() {
+        const box = document.getElementById("model_box");
+        box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+</script>
+
+</body>
+</html>
