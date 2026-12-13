@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 11 – Mastering "To Get", Precision Vocabulary &amp; Italian Cooking | Giorgia's English Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pastel-pink: #fff0f5;
+            --bg-pastel-lavender: #f3e8ff;
+            --bg-pastel-blue: #ebf8ff;
+            --primary-purple: #8b5cf6;
+            --primary-pink: #ec4899;
+            --accent-teal: #0d9488;
+            --accent-amber: #d97706;
+            --text-main: #2d3748;
+            --text-muted: #4a5568;
+            --card-bg: #ffffff;
+            --border-radius: 20px;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--bg-pastel-lavender) 0%, var(--bg-pastel-pink) 50%, var(--bg-pastel-blue) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px 20px 84px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.65;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.12);
+            padding: 32px 28px;
+            margin-bottom: 18px;
+        }
+
+        /* Top Navigation & Logo Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #f3e8ff;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 0.92rem;
+            background: #faf5ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #e9d5ff;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: var(--primary-purple);
+            color: #fff;
+        }
+
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #fce7f3;
+            color: #be185d;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Section Cards */
+        .lesson-section {
+            background: #fdfcff;
+            border: 2px solid #f3e8ff;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-pink);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed #fbcfe8;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .section-title span.tag {
+            font-size: 0.75rem;
+            background: var(--primary-purple);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        /* BBC Resource Banner */
+        .bbc-card {
+            background: linear-gradient(135deg, #f0fdfa, #ebf8ff);
+            border: 2px solid #99f6e4;
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bbc-card h3 {
+            color: var(--accent-teal);
+            font-size: 1.08rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .bbc-card p {
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .bbc-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .bbc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-teal);
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.86rem;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 12px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .bbc-btn:hover {
+            background: #0f766e;
+            transform: translateY(-2px);
+        }
+
+        .bbc-btn.secondary {
+            background: #fff;
+            color: var(--accent-teal);
+            border: 1.5px solid var(--accent-teal);
+        }
+
+        .bbc-btn.secondary:hover {
+            background: #f0fdfa;
+        }
+
+        /* Explanation & Note Cards */
+        .intro-callout {
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-radius: 14px;
+            padding: 15px 18px;
+            margin-bottom: 18px;
+            font-size: 0.93rem;
+            color: #78350f;
+        }
+
+        .intro-callout strong {
+            color: #92400e;
+        }
+
+        .get-category {
+            background: #ffffff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+
+        .get-category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .get-category-header h3 {
+            color: var(--primary-purple);
+            font-size: 1.1rem;
+        }
+
+        .get-badge {
+            background: #f3e8ff;
+            color: #6b21a8;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+        }
+
+        .get-explanation {
+            font-size: 0.92rem;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        .example-strip {
+            background: #faf5ff;
+            border-left: 4px solid var(--primary-pink);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            color: #4a5568;
+            margin-bottom: 14px;
+        }
+
+        /* Vocabulary & Notes Grid */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .note-card {
+            background: #ffffff;
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 15px;
+        }
+
+        .note-card h4 {
+            color: #be185d;
+            font-size: 0.98rem;
+            margin-bottom: 6px;
+        }
+
+        .note-card p, .note-card ul {
+            font-size: 0.88rem;
+            color: var(--text-main);
+        }
+
+        .note-card ul {
+            padding-left: 18px;
+        }
+
+        .note-card li {
+            margin-bottom: 4px;
+        }
+
+        /* Interactive Exercise Styling */
+        .exercise-box {
+            background: linear-gradient(135deg, #faf5ff, #fff5f7);
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-top: 12px;
+        }
+
+        .exercise-box h4 {
+            font-size: 1rem;
+            color: #be185d;
+            margin-bottom: 10px;
+        }
+
+        .q-row {
+            background: #ffffff;
+            border: 1px solid #e9d5ff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 9px;
+            font-size: 0.92rem;
+        }
+
+        select, input[type="text"], textarea {
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 9px;
+            border: 1.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select.inline-select {
+            width: auto;
+            display: inline-block;
+            margin: 2px 4px;
+        }
+
+        input.inline-input {
+            width: 170px;
+            display: inline-block;
+            margin: 2px 4px;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            border-color: var(--primary-pink);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 85px;
+            resize: vertical;
+            margin-top: 6px;
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 18px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 6px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .hint-btn {
+            background: #fff;
+            color: var(--primary-purple);
+            border: 1.5px solid var(--primary-purple);
+            border-radius: 20px;
+            padding: 7px 14px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 6px;
+            margin-left: 6px;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .correct-field {
+            background-color: var(--success-bg) !important;
+            border-color: #22c55e !important;
+            color: var(--success-text) !important;
+        }
+
+        .wrong-field {
+            background-color: var(--error-bg) !important;
+            border-color: #ef4444 !important;
+            color: var(--error-text) !important;
+        }
+
+        /* Speaking Prompts */
+        .prompt-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .prompt-list li {
+            background: #fff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.92rem;
+        }
+
+        .prompt-list li strong {
+            color: var(--primary-pink);
+        }
+
+        /* Always-Visible Fixed Footer */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            border-top: 1px solid #e9d5ff;
+            box-shadow: 0 -4px 14px rgba(139, 92, 246, 0.08);
+            padding: 8px 16px;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+        }
+
+        .footer-inner {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-left img {
+            height: 22px;
+            width: auto;
+            border-radius: 5px;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-pink);
+            text-decoration: underline;
+        }
+
+        .footer-links svg {
+            width: 13px;
+            height: 13px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-bottom: 98px;
+            }
+            .container {
+                padding: 20px 16px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+            input.inline-input {
+                width: 140px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="index.html" class="back-link">← Back to Portal</a>
+        <img src="jw_trans.png" alt="JW English Logo" class="brand-logo">
+    </div>
+
+    <header>
+        <div class="date-badge">18/12/2026 • Lesson 11 (B1+ Grammar, Precision &amp; Culture)</div>
+        <h1>Mastering "To Get", Word Precision &amp; Italian Food Culture</h1>
+        <p>Continuing from Lesson 10: a complete guide to the verb <strong>to get</strong>, key vocabulary notes from class, BBC cooking practice, and mixed consolidation.</p>
+    </header>
+
+    <!-- SECTION 1: BBC LEARNING ENGLISH – ITALIAN FOOD & COOKING -->
+    <section class="lesson-section">
+        <h2 class="section-title">1. Warm-Up Listening &amp; Vocabulary: Italian Food &amp; Cooking <span class="tag">BBC Learning English</span></h2>
+
+        <div class="bbc-card">
+            <h3>🍝 BBC Learning English (6 Minute English): Italian Food &amp; Cooking</h3>
+            <p>Continuing our BBC Learning English routine from Lesson 10, explore how Italian food became famous around the world in <em>"What and where is Little Italy?"</em> or build kitchen and cooking vocabulary with BBC Learning English's food episodes:</p>
+            <div class="bbc-links">
+                <a href="https://www.youtube.com/watch?v=Y5sSvaAKF90" target="_blank" class="bbc-btn">▶ Watch: What and where is Little Italy? (BBC 6 Minute English)</a>
+                <a href="https://www.youtube.com/watch?v=nx2BboYL2Y0" target="_blank" class="bbc-btn secondary">👨‍🍳 Watch: Dreaming of being a chef (BBC 6 Minute English)</a>
+            </div>
+        </div>
+
+        <div class="notes-grid" style="margin-bottom: 0;">
+            <div class="note-card">
+                <h4>🍳 Useful Cooking &amp; Food Verbs</h4>
+                <ul>
+                    <li><strong>Simmer / Boil:</strong> cook gently just below boiling vs. cook in bubbling water (100°C).</li>
+                    <li><strong>Chop / Dice / Slice:</strong> cut roughly, cut into small cubes, or cut into thin flat pieces.</li>
+                    <li><strong>Season / Flavour:</strong> add salt, pepper, herbs, or spices to bring out taste.</li>
+                </ul>
+            </div>
+            <div class="note-card">
+                <h4>💬 Food &amp; Culture Idioms</h4>
+                <ul>
+                    <li><strong>Passed down from generation to generation:</strong> traditional family recipes kept alive over time.</li>
+                    <li><strong>Comfort food:</strong> simple, familiar food that makes you feel relaxed and at ease.</li>
+                    <li><strong>A stepping stone:</strong> an early experience that helps you reach a bigger goal.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: DEEP DIVE INTO THE VERB "TO GET" -->
+    <section class="lesson-section">
+        <h2 class="section-title">2. The Verb "To Get": Meanings, Uses &amp; Precision <span class="tag">Core Grammar</span></h2>
+
+        <div class="intro-callout">
+            <strong>💡 Why "To Get" Matters (and When Not to Be "Lazy"):</strong><br>
+            In everyday spoken English, <strong>to get</strong> is one of the most useful verbs because it replaces several longer verbs depending on what follows it (a noun, an adjective, a place, or a preposition). However, in formal writing or when you want <strong>precision</strong>, avoid overusing <em>get</em>—for example, say <em>"give advice"</em> or <em>"give a suggestion"</em> instead of vague phrasing, or choose exact verbs like <em>receive, obtain,</em> or <em>become</em>.
+        </div>
+
+        <!-- WAY 1: GET + NOUN -->
+        <div class="get-category">
+            <div class="get-category-header">
+                <h3>Way 1: <em>Get</em> + Noun = Receive, Obtain, Buy, or Fetch</h3>
+                <span class="get-badge">get + object</span>
+            </div>
+            <p class="get-explanation">When <strong>get</strong> is followed directly by a noun, it means <strong>receive</strong> (an email, a present), <strong>buy</strong> (groceries, tickets), <strong>obtain/earn</strong> (a job, good marks), or <strong>fetch/bring</strong> (a glass of water).</p>
+            <div class="example-strip">
+                <strong>Examples:</strong> <em>Did you <strong>get</strong> my message?</em> (= receive) • <em>I need to <strong>get</strong> some fresh basil for the sauce.</em> (= buy) • <em>She <strong>got</strong> a job at an art gallery.</em> (= obtained)
+            </div>
+            <div class="exercise-box">
+                <h4>Practice 2.1 (5 Key Sentences): Choose the precise meaning or correct form of <em>get</em></h4>
+                <div class="q-row">1. I <select class="inline-select" id="g1_1"><option value="">-- choose --</option><option value="got">got</option><option value="get">get</option></select> your email yesterday afternoon, and I was blown away by your ideas! <em>(= received)</em></div>
+                <div class="q-row">2. Could you <select class="inline-select" id="g1_2"><option value="">-- choose --</option><option value="get">get</option><option value="getting">getting</option></select> some parmesan cheese on your way home? <em>(= buy)</em></div>
+                <div class="q-row">3. If you study the grammar rules carefully, you will <select class="inline-select" id="g1_3"><option value="">-- choose --</option><option value="get">get</option><option value="got">got</option></select> a much higher mark. <em>(= obtain)</em></div>
+                <div class="q-row">4. Hold on a second—I'll <select class="inline-select" id="g1_4"><option value="">-- choose --</option><option value="get">get</option><option value="gets">gets</option></select> you a glass of water so you feel at ease. <em>(= fetch)</em></div>
+                <div class="q-row">5. For more formal precision, instead of "get a suggestion", it is better to say "<select class="inline-select" id="g1_5"><option value="">-- choose --</option><option value="give a suggestion">give a suggestion</option><option value="do a suggestion">do a suggestion</option></select>".</div>
+                <button class="check-btn" onclick="checkGroup('g1_', ['got','get','get','get','give a suggestion'], 'fb_g1')">Check Way 1</button>
+                <div id="fb_g1" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- WAY 2: GET + ADJECTIVE -->
+        <div class="get-category">
+            <div class="get-category-header">
+                <h3>Way 2: <em>Get</em> + Adjective = Become (A Change of State)</h3>
+                <span class="get-badge">get + adjective</span>
+            </div>
+            <p class="get-explanation">When <strong>get</strong> is followed by an adjective (<em>cold, dark, tired, warm, nervous, better</em>), it means <strong>become</strong>—describing a gradual or sudden change from one state to another.</p>
+            <div class="example-strip">
+                <strong>Examples:</strong> <em>Eat your pasta before it <strong>gets cold</strong>!</em> (= becomes cold) • <em>It <strong>gets dark</strong> early in December.</em> • <em>With practice, you will <strong>get more sure of yourself</strong>.</em>
+            </div>
+            <div class="exercise-box">
+                <h4>Practice 2.2 (5 Key Sentences): Complete each change-of-state sentence</h4>
+                <div class="q-row">1. Turn the oven up slightly so the kitchen <select class="inline-select" id="g2_1"><option value="">-- choose --</option><option value="gets warm">gets warm</option><option value="gets heat">gets heat</option></select> before our guests arrive.</div>
+                <div class="q-row">2. Don't worry if you make mistakes at first—your English is <select class="inline-select" id="g2_2"><option value="">-- choose --</option><option value="getting better">getting better</option><option value="getting well">getting well</option></select> every week.</div>
+                <div class="q-row">3. When an artist works on tiny details for hours, their eyes can <select class="inline-select" id="g2_3"><option value="">-- choose --</option><option value="get tired">get tired</option><option value="get tiring">get tiring</option></select> very quickly.</div>
+                <div class="q-row">4. In winter, it <select class="inline-select" id="g2_4"><option value="">-- choose --</option><option value="gets dark">gets dark</option><option value="get dark">get dark</option></select> around 4:45 p.m. in northern Italy.</div>
+                <div class="q-row">5. Once you practise speaking regularly, you <select class="inline-select" id="g2_5"><option value="">-- choose --</option><option value="get">get</option><option value="getting">getting</option></select> much more confident and sure of yourself.</div>
+                <button class="check-btn" onclick="checkGroup('g2_', ['gets warm','getting better','get tired','gets dark','get'], 'fb_g2')">Check Way 2</button>
+                <div id="fb_g2" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- WAY 3: GET + PLACE -->
+        <div class="get-category">
+            <div class="get-category-header">
+                <h3>Way 3: <em>Get to</em> + Place = Arrive at / Reach</h3>
+                <span class="get-badge">get to + destination</span>
+            </div>
+            <p class="get-explanation"><strong>Get to + place</strong> means <strong>arrive at</strong> or <strong>reach</strong> a destination. Remember the key exception: we say <strong>get home</strong>, <strong>get here</strong>, and <strong>get there</strong> (with <em>no</em> preposition <em>to</em>).</p>
+            <div class="example-strip">
+                <strong>Examples:</strong> <em>What time did you <strong>get to</strong> school?</em> • <em>How do I <strong>get to</strong> the museum from the station?</em> • <em>Call me when you <strong>get home</strong>.</em> (NOT <s>get to home</s>)
+            </div>
+            <div class="exercise-box">
+                <h4>Practice 2.3 (5 Key Sentences): Choose the right preposition (or no preposition!)</h4>
+                <div class="q-row">1. What time do you usually <select class="inline-select" id="g3_1"><option value="">-- choose --</option><option value="get to">get to</option><option value="get at">get at</option></select> the gallery on Saturday mornings?</div>
+                <div class="q-row">2. Text me as soon as you <select class="inline-select" id="g3_2"><option value="">-- choose --</option><option value="get home">get home</option><option value="get to home">get to home</option></select> tonight so I know you arrived safely.</div>
+                <div class="q-row">3. Because of the heavy traffic, we didn't <select class="inline-select" id="g3_3"><option value="">-- choose --</option><option value="get to">get to</option><option value="get in">get in</option></select> Turin until eight o'clock.</div>
+                <div class="q-row">4. Excuse me, could you tell me how to <select class="inline-select" id="g3_4"><option value="">-- choose --</option><option value="get to">get to</option><option value="arrive">arrive</option></select> the main square?</div>
+                <div class="q-row">5. The exhibition opens at ten, so let's leave early and <select class="inline-select" id="g3_5"><option value="">-- choose --</option><option value="get there">get there</option><option value="get to there">get to there</option></select> ten minutes before.</div>
+                <button class="check-btn" onclick="checkGroup('g3_', ['get to','get home','get to','get to','get there'], 'fb_g3')">Check Way 3</button>
+                <div id="fb_g3" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- WAY 4: GET + IDIOMS & UNDERSTANDING -->
+        <div class="get-category">
+            <div class="get-category-header">
+                <h3>Way 4: <em>Get</em> = Understand ("Get the gist" / "Get it")</h3>
+                <span class="get-badge">comprehension &amp; idioms</span>
+            </div>
+            <p class="get-explanation">In natural conversation, <strong>get</strong> means <strong>understand</strong> (e.g., <em>"I don't get this joke"</em> or <em>"Do you get what I mean?"</em>). In reading and listening, <strong>to get the gist</strong> means to understand the general, main idea without needing every single word.</p>
+            <div class="example-strip">
+                <strong>Examples:</strong> <em>You don't need to translate every word—just read quickly to <strong>get the gist</strong>.</em> • <em>Oh, I <strong>get</strong> it now!</em>
+            </div>
+            <div class="exercise-box">
+                <h4>Practice 2.4 (5 Key Sentences): Comprehension &amp; natural expressions with <em>get</em></h4>
+                <div class="q-row">1. When you read an English article for the first time, read it once to <select class="inline-select" id="g4_1"><option value="">-- choose --</option><option value="get the gist">get the gist</option><option value="get the tip">get the tip</option></select> before checking new words.</div>
+                <div class="q-row">2. Sorry, could you explain that rule again? I didn't quite <select class="inline-select" id="g4_2"><option value="">-- choose --</option><option value="get">get</option><option value="got">got</option></select> the difference between <em>subject</em> and <em>topic</em>.</div>
+                <div class="q-row">3. Everyone laughed at the British comedy clip, and once she explained the pun, I <select class="inline-select" id="g4_3"><option value="">-- choose --</option><option value="got it">got it</option><option value="get it">get it</option></select> too!</div>
+                <div class="q-row">4. Even when native speakers talk fast on BBC 6 Minute English, you can still <select class="inline-select" id="g4_4"><option value="">-- choose --</option><option value="get">get</option><option value="getting">getting</option></select> the main points.</div>
+                <div class="q-row">5. Do you <select class="inline-select" id="g4_5"><option value="">-- choose --</option><option value="get">get</option><option value="know">know</option></select> what I mean when I say an artistic mind notices visual details first?</div>
+                <button class="check-btn" onclick="checkGroup('g4_', ['get the gist','get','got it','get','get'], 'fb_g4')">Check Way 4</button>
+                <div id="fb_g4" class="feedback"></div>
+            </div>
+        </div>
+
+        <!-- WAY 5: PHRASAL VERBS WITH GET -->
+        <div class="get-category" style="margin-bottom: 0;">
+            <div class="get-category-header">
+                <h3>Way 5: Essential Phrasal Verbs &amp; Fixed Structures with <em>Get</em></h3>
+                <span class="get-badge">phrasal verbs &amp; get used to</span>
+            </div>
+            <p class="get-explanation">Adding a particle changes the meaning completely: <strong>get up</strong> (leave bed), <strong>get on (well) with</strong> (have a good relationship), <strong>get over</strong> (recover from illness/disappointment), <strong>get into</strong> (become interested in), and <strong>get used to + -ing</strong> (become accustomed to something).</p>
+            <div class="example-strip">
+                <strong>Examples:</strong> <em>Giorgia <strong>gets on well with</strong> her classmates.</em> • <em>I'm slowly <strong>getting used to</strong> thinking in English!</em>
+            </div>
+            <div class="exercise-box">
+                <h4>Practice 2.5 (5 Key Sentences): Choose the right phrasal verb or structure</h4>
+                <div class="q-row">1. On school days, she <select class="inline-select" id="g5_1"><option value="">-- choose --</option><option value="gets up">gets up</option><option value="gets over">gets over</option></select> at 6:45 a.m. to get ready.</div>
+                <div class="q-row">2. I really <select class="inline-select" id="g5_2"><option value="">-- choose --</option><option value="get on well with">get on well with</option><option value="get into">get into</option></select> people who are open-minded and easy to talk to.</div>
+                <div class="q-row">3. She first <select class="inline-select" id="g5_3"><option value="">-- choose --</option><option value="got into">got into</option><option value="got up">got into</option></select> Renaissance art history after visiting Florence.</div>
+                <div class="q-row">4. At first, speaking English for a whole hour felt tiring, but now I'm <select class="inline-select" id="g5_4"><option value="">-- choose --</option><option value="getting used to">getting used to</option><option value="used to">used to</option></select> it.</div>
+                <div class="q-row">5. It took him a week to <select class="inline-select" id="g5_5"><option value="">-- choose --</option><option value="get over">get over</option><option value="get on">get over</option></select> a bad cold before he could cook again.</div>
+                <button class="check-btn" onclick="checkGroup('g5_', ['gets up','get on well with','got into','getting used to','get over'], 'fb_g5')">Check Way 5</button>
+                <div id="fb_g5" class="feedback"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: LESSON NOTES & PRECISION VOCABULARY -->
+    <section class="lesson-section">
+        <h2 class="section-title">3. Class Notes: Word Precision, False Friends &amp; Idioms <span class="tag">Lesson Vocabulary</span></h2>
+
+        <div class="notes-grid">
+            <div class="note-card">
+                <h4>🎯 False Friend: <em>Subject</em> vs. <em>Topic</em></h4>
+                <p><strong>Subject</strong> = Italian <em>materia</em> (e.g., Art History, Maths, English at school).<br>
+                <strong>Topic</strong> = Italian <em>argomento</em> (e.g., the topic of today's debate or article).</p>
+            </div>
+
+            <div class="note-card">
+                <h4>👗 <em>Wear</em> vs. <em>Put On</em></h4>
+                <p><strong>Wear</strong> = state (already having clothes/accessories on your body): <em>"She is wearing a warm scarf."</em><br>
+                <strong>Put on</strong> = action (the movement of dressing): <em>"Put on your coat before you go out."</em></p>
+            </div>
+
+            <div class="note-card">
+                <h4>🔥 <em>Heat</em> vs. <em>Warm</em></h4>
+                <p><strong>Heat</strong> = noun (high temperature / warmth as a thing): <em>"Cook the sauce over a medium heat."</em><br>
+                <strong>Warm</strong> = adjective or verb (pleasantly hot): <em>"It's warm inside" / "Warm up the soup."</em></p>
+            </div>
+
+            <div class="note-card">
+                <h4>🧠 Thinking Styles &amp; Precision</h4>
+                <ul>
+                    <li><strong>Schematic:</strong> organised in a structured, diagram-like way.</li>
+                    <li><strong>Logical:</strong> following clear step-by-step reasoning.</li>
+                    <li><strong>Artistic:</strong> creative, visual, and expressive.</li>
+                    <li><strong>Exacting:</strong> demanding great accuracy and attention to detail (<em>"Art restoration is exacting work"</em>).</li>
+                </ul>
+            </div>
+
+            <div class="note-card">
+                <h4>✨ Idioms &amp; Helpful Nouns</h4>
+                <ul>
+                    <li><strong>At ease / put someone at ease:</strong> relaxed and comfortable, without nervousness.</li>
+                    <li><strong>Sure of myself:</strong> confident in my own judgement and abilities.</li>
+                    <li><strong>Blown away:</strong> very impressed or amazed by something.</li>
+                    <li><strong>Tips:</strong> small, practical pieces of advice.</li>
+                    <li><strong>Aspects:</strong> different parts or features of a situation (note spelling: <em>aspects</em>).</li>
+                </ul>
+            </div>
+
+            <div class="note-card">
+                <h4>👁️ Science &amp; Reading Note: <em>Saccades</em></h4>
+                <p><strong>Saccades</strong> are the quick, tiny jumps our eyes make when reading text or scanning a painting. Instead of moving smoothly, the eye leaps from point to point to help the brain <strong>get the gist</strong> and focus on key areas!</p>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 3: Precision Vocabulary &amp; Class Notes Check</h4>
+            <div class="q-row">1. Art History is my favourite school <select class="inline-select" id="v1"><option value="">-- choose --</option><option value="subject">subject</option><option value="topic">topic</option></select>, and today's <select class="inline-select" id="v2"><option value="">-- choose --</option><option value="topic">topic</option><option value="subject">subject</option></select> is Renaissance frescoes.</div>
+            <div class="q-row">2. Compare the <select class="inline-select" id="v3"><option value="">-- choose --</option><option value="differences and similarities">differences and similarities</option><option value="different and similar">different and similar</option></select> between Northern and Italian Renaissance painting.</div>
+            <div class="q-row">3. It's freezing outside! <select class="inline-select" id="v4"><option value="">-- choose --</option><option value="Put on">Put on</option><option value="Wear">Wear</option></select> your jacket—you can't go out just <select class="inline-select" id="v5"><option value="">-- choose --</option><option value="wearing">wearing</option><option value="putting on">putting on</option></select> a T-shirt!</div>
+            <div class="q-row">4. A good teacher helps students feel <select class="inline-select" id="v6"><option value="">-- choose --</option><option value="at ease">at ease</option><option value="blown away">blown away</option></select> so they become more <select class="inline-select" id="v7"><option value="">-- choose --</option><option value="sure of themselves">sure of themselves</option><option value="exacting">exacting</option></select> when speaking.</div>
+            <div class="q-row">5. When we visited the Uffizi Gallery, I was completely <select class="inline-select" id="v8"><option value="">-- choose --</option><option value="blown away">blown away</option><option value="at ease">at ease</option></select> by the colours and <select class="inline-select" id="v9"><option value="">-- choose --</option><option value="exacting">exacting</option><option value="schematic">schematic</option></select> brushwork.</div>
+            <div class="q-row">6. Could you give me a few practical <select class="inline-select" id="v10"><option value="">-- choose --</option><option value="tips">tips</option><option value="saccades">saccades</option></select> on how to improve the visual <select class="inline-select" id="v11"><option value="">-- choose --</option><option value="aspects">aspects</option><option value="espects">espects</option></select> of my presentation?</div>
+            <button class="check-btn" onclick="checkGroup('', ['subject','topic','differences and similarities','Put on','wearing','at ease','sure of themselves','blown away','exacting','tips','aspects'], 'fb_vocab', ['v1','v2','v3','v4','v5','v6','v7','v8','v9','v10','v11'])">Check Vocabulary Notes</button>
+            <div id="fb_vocab" class="feedback"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SPEAKING & BRAIN/PERSONALITY REFLECTION -->
+    <section class="lesson-section">
+        <h2 class="section-title">4. Speaking Discussion: Personality, Learning &amp; the Brain <span class="tag">B1+ Speaking</span></h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 10px;">Connecting back to Lesson 8 (<em>Human Nature</em>) and Lesson 10 (<em>How Artistic Brains Work</em>), discuss these questions using today's vocabulary (<em>at ease, sure of myself, schematic, artistic, get into, get the gist</em>):</p>
+        <ul class="prompt-list">
+            <li><strong>1. Perspective Shift:</strong> How would your best friend or your mother describe your personality and your daily habits?</li>
+            <li><strong>2. Nature vs. Nurture:</strong> Are we born with a natural ability for art, music, or languages—or can we learn anything with the right <strong>tips</strong> and practice?</li>
+            <li><strong>3. How Your Brain Works:</strong> Our brain often focuses strongly on some areas (visual, artistic, emotional) and less on others (<strong>schematic</strong> or mathematical). Which areas does your brain naturally focus on?</li>
+            <li><strong>4. Understanding vs. Perfection:</strong> Can we ever understand everything in a new subject, or is it smarter to <strong>get the gist</strong> first and build precision step by step?</li>
+        </ul>
+    </section>
+
+    <!-- SECTION 5: FINAL CONSOLIDATION CHALLENGE (EVERYTHING COVERED) -->
+    <section class="lesson-section" style="margin-bottom: 0;">
+        <h2 class="section-title">5. Grand Consolidation Challenge: Everything Covered <span class="tag">Mixed Review</span></h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 12px;">Test everything from Lesson 11 in one place: all 5 uses of <strong>to get</strong>, precise vocabulary, false friends, and cooking language.</p>
+
+        <div class="exercise-box">
+            <h4>Part A: Mixed Gap-Fill (Type the exact missing word or short phrase)</h4>
+            <div class="q-row">1. Don't translate every single word—just read the recipe once to get the <input type="text" class="inline-input" id="m1" placeholder="4 letters"> of how the dish is made.</div>
+            <div class="q-row">2. Take the pasta off the <input type="text" class="inline-input" id="m2" placeholder="noun: high temp"> before it overcooks, and serve it while it's still <input type="text" class="inline-input" id="m3" placeholder="adj: pleasantly hot">.</div>
+            <div class="q-row">3. Call me as soon as you get <input type="text" class="inline-input" id="m4" placeholder="no 'to' needed!"> so I know you arrived safely.</div>
+            <div class="q-row">4. In English, a school class like Biology or History is called a <input type="text" class="inline-input" id="m5" placeholder="not 'topic'">, not a topic.</div>
+            <div class="q-row">5. Instead of being lazy with "get", we say: "Could you <input type="text" class="inline-input" id="m6" placeholder="verb"> me a suggestion for a good Italian restaurant?"</div>
+            <div class="q-row">6. She felt nervous before her oral exam, but the examiner smiled and immediately put her at <input type="text" class="inline-input" id="m7" placeholder="4 letters">.</div>
+            <div class="q-row">7. When you compare two paintings, look closely at both their <input type="text" class="inline-input" id="m8" placeholder="starts with 'd'"> and similarities.</div>
+            <div class="q-row">8. I was completely <input type="text" class="inline-input" id="m9" placeholder="2 words: amazed"> away by how realistic the lighting looked in that painting.</div>
+            <button class="check-btn" onclick="checkMixedText()">Check Part A</button>
+            <button class="hint-btn" onclick="toggleHint()">Show Word Bank Hint</button>
+            <div id="hint_box" style="display:none; margin-top:10px; background:#fff; border:1.5px solid #d8b4fe; border-radius:10px; padding:10px 14px; font-size:0.86rem; color:#4a5568;">
+                <strong>Word Bank (shuffled):</strong> <em>subject • blown • heat • ease • gist • differences • home • warm • give</em>
+            </div>
+            <div id="fb_mixed_a" class="feedback"></div>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Part B: Mini Writing Challenge (Use at least 3 new items!)</h4>
+            <label for="final_writing" style="font-weight:600; font-size:0.92rem; display:block;">Write a short paragraph (4–5 sentences) about either: (a) your favourite Italian dish to cook or eat, OR (b) how you learn a new subject. Try to include at least two different uses of <em>get</em> plus expressions like <em>get the gist, at ease, blown away,</em> or <em>tips</em>.</label>
+            <textarea id="final_writing" placeholder="Example: When I get home from school, I love cooking simple Italian comfort food. Even if I get tired during the day, making fresh pasta sauce helps me feel at ease..."></textarea>
+            <button class="check-btn" onclick="checkFinalParagraph()">Check My Writing</button>
+            <div id="fb_final_writing" class="feedback"></div>
+        </div>
+    </section>
+</div>
+
+<!-- Always-Visible Fixed Footer -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-left">
+            <img src="jw_trans.png" alt="JW Logo">
+            <span>© 2026 James Wynne</span>
+        </div>
+        <div class="footer-links">
+            <a href="https://jiwynne72-tech.github.io/james/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                web
+            </a>
+            <a href="mailto:jwenglish@outlook.it">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                email
+            </a>
+            <a href="https://wa.me/393515316723" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.43-.14-.98-.32-1.68-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.59-1.2-3.04 0-1.45.76-2.16 1.03-2.45.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.01.96.29.15.49.22.56.34.07.12.07.71-.17 1.39z"/></svg>
+                whatsapp
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+                fb
+            </a>
+            <a href="https://www.youtube.com/@jameswynne72" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                youtube
+            </a>
+            <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank">
+                <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                linkedin
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function checkGroup(prefix, answers, fbId, customIds = null) {
+        let score = 0;
+        answers.forEach((ans, idx) => {
+            const id = customIds ? customIds[idx] : `${prefix}${idx + 1}`;
+            const el = document.getElementById(id);
+            el.classList.remove("correct-field", "wrong-field");
+            if (el.value === ans) {
+                el.classList.add("correct-field");
+                score++;
+            } else {
+                el.classList.add("wrong-field");
+            }
+        });
+        const fb = document.getElementById(fbId);
+        fb.style.display = "block";
+        if (score === answers.length) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = `🎉 Brilliant! ${score}/${answers.length} correct!`;
+        } else {
+            fb.style.background = "#fef3c7";
+            fb.style.color = "#92400e";
+            fb.innerHTML = `You got ${score}/${answers.length} right. Check the red boxes and try again!`;
+        }
+    }
+
+    function checkMixedText() {
+        const expected = {
+            m1: ["gist"],
+            m2: ["heat"],
+            m3: ["warm", "hot"],
+            m4: ["home"],
+            m5: ["subject"],
+            m6: ["give"],
+            m7: ["ease"],
+            m8: ["differences"],
+            m9: ["blown"]
+        };
+        let score = 0;
+        const keys = Object.keys(expected);
+        keys.forEach((id) => {
+            const el = document.getElementById(id);
+            const val = el.value.trim().toLowerCase();
+            el.classList.remove("correct-field", "wrong-field");
+            if (expected[id].includes(val)) {
+                el.classList.add("correct-field");
+                score++;
+            } else {
+                el.classList.add("wrong-field");
+            }
+        });
+        const fb = document.getElementById("fb_mixed_a");
+        fb.style.display = "block";
+        if (score === keys.length) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = `🌟 9/9! You've mastered all the key structures and vocabulary from Lesson 11!`;
+        } else {
+            fb.style.background = "#fef3c7";
+            fb.style.color = "#92400e";
+            fb.innerHTML = `You got ${score}/9 right. Use the Word Bank Hint if you get stuck on any red boxes!`;
+        }
+    }
+
+    function toggleHint() {
+        const box = document.getElementById("hint_box");
+        box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function checkFinalParagraph() {
+        const text = document.getElementById("final_writing").value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const lower = text.toLowerCase();
+        const keywords = ["get", "got", "getting", "gist", "ease", "blown away", "tips", "subject", "warm", "heat"];
+        const found = keywords.filter(k => lower.includes(k));
+        const fb = document.getElementById("fb_final_writing");
+        fb.style.display = "block";
+        if (words >= 20 && found.length >= 2) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = `✅ Great job (${words} words)! You included target vocabulary (${[...new Set(found)].join(", ")}). Ready to share in class!`;
+        } else if (words < 20) {
+            fb.style.background = "#fee2e2";
+            fb.style.color = "#991b1b";
+            fb.innerHTML = `Write at least 3–4 full sentences (currently ${words} words) before checking.`;
+        } else {
+            fb.style.background = "#fef3c7";
+            fb.style.color = "#92400e";
+            fb.innerHTML = `Nice length (${words} words), now try adding at least two target expressions (such as <em>get, gist, ease, tips,</em> or <em>warm</em>).`;
+        }
+    }
+</script>
+
+</body>
+</html>
